@@ -3,426 +3,347 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Low Key · La casquette produite pour toi, pas pour un stock</title>
-<meta name="description" content="Une seule casquette. En coton bio, en vraie taille (S, M, L), fabriquée en précommande et numérotée. 35 €.">
+<title>low key · drop 01</title>
+<meta name="description" content="Low Key. Une casquette. Coton bio, vraie taille, précommande, série numérotée. 35 €.">
+<meta name="theme-color" content="#f2f2f2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@200;400;500;600&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2323324A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%239A5440' stroke-width='3'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323324A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%239A5440' stroke-width='3'/%3E%3C/svg%3E">
 <style>
-:root{--marine:#23324A;--ecru:#EDE6D6;--paper:#F7F4EE;--sapin:#1F3D2B;--terra:#9A5440;--ink:#141414;--muted:#6B665C;--line:#E2DCD0;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,sans-serif}
+:root{--bg:#f2f2f2;--ink:#111;--muted:#777;--line:#ddd;--marine:#23324A;--terra:#9A5440;--ecru:#EDE6D6}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-transform:lowercase;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a:hover{text-decoration:underline}
+button,select{font:inherit;color:inherit;text-transform:lowercase}
+button{cursor:pointer;background:none;border:none}
 svg,img{display:block;max-width:100%}
-.c{max-width:1180px;margin:0 auto;padding:0 28px}
-.wm{font-weight:200;letter-spacing:.42em;text-transform:uppercase}
-.eb{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
-.h{font-family:var(--serif);font-weight:300;line-height:1.08;letter-spacing:-.01em}
-.h2{font-size:clamp(34px,4.6vw,60px);margin:12px 0 20px}
-.lead{font-size:18px;color:#4c473f;max-width:540px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 30px;background:var(--marine);color:#fff;border-radius:3px;font-weight:500;transition:background .2s}
-.btn:hover{background:var(--ink)}
-.btn.light{background:var(--paper);color:var(--marine)}
-.btn.light:hover{background:#fff}
-section{padding:120px 0}
-.bar{position:sticky;top:0;z-index:30;background:rgba(247,244,238,.9);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
-.bar.s{border-color:var(--line)}
-.bar .c{display:flex;align-items:center;justify-content:space-between;height:66px}
-.bar .wm{font-size:18px;color:var(--marine)}
-.bar .right{display:flex;align-items:center;gap:22px;font-size:14px}
-.bar .right .p{color:var(--muted)}
-.bar .btn{height:40px;padding:0 18px;font-size:14px}
-@media(max-width:600px){.bar .right .p{display:none}}
-.hero{padding:40px 0 100px}
-.hero .c{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-.visual{background:var(--ecru);border-radius:8px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+svg text{text-transform:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.up{text-transform:none}
+
+/* header */
+header{padding:22px 0 18px}
+header .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.logo{display:inline-block;background:var(--marine);color:#fff;padding:6px 12px 6px 14px;font-weight:200;letter-spacing:.42em;font-size:15px;text-transform:uppercase}
+.logo:hover{text-decoration:none}
+nav{display:flex;gap:18px;flex-wrap:wrap;padding-top:6px}
+nav b{font-weight:600}
+.intro{color:var(--muted);margin-top:14px}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px;margin:26px 0 70px}
+.tile{display:block;text-align:left}
+.tile .img{background:#fff;aspect-ratio:1;display:flex;align-items:center;justify-content:center;outline:1px solid transparent;transition:outline-color .15s}
+.tile:hover .img,.tile.on .img{outline-color:var(--ink)}
+.tile p{margin-top:7px}
+.tile p span{color:var(--muted)}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
 .media{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
-.media svg{width:84%}
+.media svg{width:82%}
 .media img{width:100%;height:100%;object-fit:cover}
-.visual .tag{position:absolute;bottom:14px;right:16px;font-size:11px;color:var(--muted)}
-.visual .num{position:absolute;top:18px;left:20px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--marine);background:rgba(255,255,255,.7);padding:6px 10px;border-radius:3px;z-index:1}
-.dots{display:flex;gap:8px;justify-content:center;margin-top:14px}
-.dots button{width:8px;height:8px;border-radius:50%;background:#cfc8b9}
-.dots button.on{background:var(--marine)}
-.hero h1{font-size:clamp(44px,5.6vw,76px);color:var(--marine);margin:14px 0 18px}
-.hero .lead{margin-bottom:28px}
-.buy{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px}
-.buy .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
-.buy .top b{font-family:var(--serif);font-weight:400;font-size:30px}
-.buy .top span{font-size:13px;color:var(--muted)}
-.lbl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}
-.lbl a{text-decoration:underline;text-underline-offset:3px;color:#444}
-.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
-.sz{height:52px;border:1px solid #cfc8b9;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all .15s}
-.sz b{font-weight:500;font-size:15px;line-height:1.1}
-.sz small{font-size:11px;color:var(--muted)}
-.sz:hover{border-color:var(--ink)}
-.sz.on{background:var(--marine);border-color:var(--marine);color:#fff}
-.sz.on small{color:#c9cdd6}
-.hint{font-size:12.5px;color:var(--terra);min-height:18px;margin-bottom:8px}
-.buy .btn{width:100%}
-.reass{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:12.5px;color:var(--muted)}
-.reass span::before{content:"✓ ";color:var(--sapin)}
-@media(max-width:900px){.hero .c{grid-template-columns:1fr;gap:30px}}
-.strip{background:var(--marine);color:var(--paper);padding:90px 0}
-.strip p{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3.2vw,42px);line-height:1.3;max-width:920px}
-.strip em{color:#E3A58E;font-style:italic}
-.details .c{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.details .head{grid-column:1/-1;max-width:640px;margin-bottom:20px}
-.card{background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
-.card .art{aspect-ratio:4/3;background:var(--ecru)}
-.card .art .media svg{width:70%}
-.card .txt{padding:26px 28px 30px}
-.card h3{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:6px}
-.card p{color:var(--muted);font-size:15px}
-@media(max-width:800px){.details .c{grid-template-columns:1fr}}
-.size{background:#fff}
-.size .c{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.scale{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
-.scale div{border:1px solid var(--line);border-radius:6px;padding:26px 10px;text-align:center;transition:all .2s;cursor:pointer}
-.scale b{display:block;font-family:var(--serif);font-weight:300;font-size:46px;color:var(--marine);line-height:1}
-.scale span{font-size:13px;color:var(--muted)}
-.scale div.on{background:var(--marine);border-color:var(--marine)}
-.scale div.on b,.scale div.on span{color:#fff}
-.calc{margin-top:22px;background:var(--paper);border-radius:6px;padding:20px 22px}
-.calc label{font-size:14px;font-weight:500}
-.calc .r{display:flex;align-items:center;gap:10px;margin-top:10px}
-.calc input{font:inherit;font-size:20px;width:120px;padding:10px 12px;border:1px solid #cfc8b9;border-radius:4px;background:#fff}
-.calc .out{font-weight:500;color:var(--marine)}
-.calc small{display:block;margin-top:10px;color:var(--muted);font-size:13px}
-@media(max-width:900px){.size .c{grid-template-columns:1fr;gap:40px}}
-.wait .c{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
-.steps{list-style:none;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:54px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
-.steps li::before{content:"0" counter(s);font-family:var(--serif);font-size:30px;color:var(--terra);line-height:1}
-.steps h3{font-size:16px;font-weight:600;margin-bottom:2px}
-.steps p{font-size:14.5px;color:var(--muted)}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:50px;grid-column:1/-1}
-.facts div{background:var(--paper);padding:26px 24px}
-.facts b{display:block;font-family:var(--serif);font-weight:300;font-size:34px;color:var(--marine);line-height:1.1;margin-bottom:6px}
-.facts span{font-size:14px;color:var(--muted)}
-@media(max-width:900px){.wait .c{grid-template-columns:1fr;gap:30px}.facts{grid-template-columns:1fr}}
-.moments{background:var(--ecru)}
-.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
-.m{border-radius:8px;padding:26px 22px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
-.m .when{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
-.m h3{font-family:var(--serif);font-weight:300;font-size:25px;line-height:1.2}
-@media(max-width:900px){.mgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.mgrid{grid-template-columns:1fr}}
-.prom .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
-.prom .grid div{border-top:1px solid var(--ink);padding-top:16px}
-.prom h3{font-size:16px;font-weight:600;margin-bottom:4px}
-.prom p{font-size:14.5px;color:var(--muted)}
-@media(max-width:900px){.prom .grid{grid-template-columns:1fr 1fr}}
-.faq .c{max-width:800px}
-details{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-family:var(--serif);font-size:20px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--sans);font-weight:300;font-size:24px;color:var(--terra);line-height:1}
-details[open] summary::after{content:"–"}
-details p{padding:0 0 20px;color:var(--muted);max-width:640px}
-.final{background:var(--sapin);color:var(--paper);text-align:center}
-.final .h2{color:var(--paper)}
-.final p{color:#c8d1c9;margin:0 auto 30px;max-width:520px}
-.final .sizes{max-width:420px;margin:0 auto 8px}
-.final .sz{border-color:rgba(255,255,255,.35);color:#fff}
-.final .sz small{color:#b9c4bb}
-.final .sz.on{background:var(--paper);color:var(--marine);border-color:var(--paper)}
-.final .sz.on small{color:var(--muted)}
-.final .hint{color:#E3A58E}
-.final .btn{min-width:300px}
-.news{text-align:center;padding:90px 0}
-.news form{display:flex;max-width:440px;margin:24px auto 0;border:1px solid #cfc8b9;border-radius:4px;overflow:hidden;background:#fff}
-.news input{flex:1;border:none;padding:15px 16px;font:inherit;outline:none}
-.news form button{padding:0 20px;background:var(--marine);color:#fff;font-weight:500}
-.news .ok{display:none;margin-top:14px;font-size:14px;color:var(--sapin)}
-footer{background:var(--ink);color:#a9a397;padding:46px 0;font-size:13px}
-footer .c{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
-footer .wm{color:#fff;font-size:17px}
-footer p{max-width:560px}
-.mbar{position:fixed;bottom:0;left:0;right:0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:12px 18px;display:none;align-items:center;justify-content:space-between;gap:14px;transform:translateY(100%);transition:transform .3s}
-.mbar.on{transform:none}
-.mbar b{font-family:var(--serif);font-weight:400;font-size:22px}
-.mbar .btn{height:46px;flex:1;max-width:240px}
-@media(max-width:760px){.mbar{display:flex}}
-.ov{position:fixed;inset:0;background:rgba(20,20,20,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+
+/* product */
+#produit{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;padding-bottom:80px;scroll-margin-top:20px}
+.big{background:#fff;aspect-ratio:1;position:relative}
+.big .ai{position:absolute;right:10px;bottom:8px;font-size:11px;color:var(--muted)}
+.minis{display:flex;gap:8px;margin-top:8px}
+.minis button{width:64px;background:#fff;aspect-ratio:1;outline:1px solid transparent}
+.minis button.on{outline-color:var(--ink)}
+.pinfo{max-width:420px}
+.pinfo h1{font-size:18px;font-weight:600;line-height:1.3}
+.pinfo .col{color:var(--muted);margin:2px 0 14px}
+.pinfo .price{font-size:16px;margin-bottom:18px}
+.pinfo p{margin-bottom:10px}
+.status{display:inline-block;border:1px solid var(--ink);padding:3px 8px;margin-bottom:18px;font-size:12px}
+.row{display:flex;gap:10px;align-items:center;margin:20px 0 6px;flex-wrap:wrap}
+select{background:#fff;border:1px solid #bbb;padding:9px 30px 9px 10px;min-width:170px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#111 50%),linear-gradient(135deg,#111 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat;border-radius:0}
+.add{background:var(--terra);color:#fff;padding:10px 22px;font-weight:600;border:1px solid var(--terra)}
+.add:hover{background:#7d4334}
+.add.done{background:#fff;color:var(--ink);border-color:var(--ink)}
+.warn{color:var(--terra);min-height:20px;font-size:12px}
+.links{display:flex;gap:16px;margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+.links a{text-decoration:underline}
+@media(max-width:860px){#produit{grid-template-columns:1fr}}
+
+/* info blocks */
+.info{border-top:1px solid var(--line)}
+.block{display:grid;grid-template-columns:200px 1fr;gap:30px;padding:34px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.block h2{font-size:13px;font-weight:600}
+.block .body{max-width:620px}
+.block p+p{margin-top:10px}
+.block ol{padding-left:18px}
+.block li{margin-bottom:4px}
+.tbl{border-collapse:collapse;margin:4px 0 14px;background:#fff}
+.tbl td,.tbl th{border:1px solid var(--line);padding:7px 14px;text-align:left;font-weight:400}
+.tbl th{font-weight:600}
+.calc{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.calc input{font:inherit;width:90px;padding:8px 10px;border:1px solid #bbb;background:#fff}
+.calc b{font-weight:600;color:var(--marine)}
+dl dt{font-weight:600;margin-top:14px}
+dl dt:first-child{margin-top:0}
+dl dd{color:#444}
+@media(max-width:700px){.block{grid-template-columns:1fr;gap:10px}}
+
+/* news + footer */
+.news{display:flex;gap:8px;flex-wrap:wrap}
+.news input{font:inherit;padding:8px 10px;border:1px solid #bbb;background:#fff;min-width:240px;text-transform:none}
+.news button{border:1px solid var(--ink);padding:8px 14px}
+footer{padding:40px 0 60px;color:var(--muted);font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer nav{padding:0;gap:14px}
+
+/* cart */
+.cart{position:fixed;top:0;right:0;width:min(360px,100%);height:100%;background:#fff;z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.cart.on{transform:none}
+.cart .hd{display:flex;justify-content:space-between;padding:20px;border-bottom:1px solid var(--line);font-weight:600}
+.cart .ls{flex:1;overflow:auto;padding:0 20px}
+.cart .l{display:grid;grid-template-columns:60px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.cart .l .p{background:var(--bg);aspect-ratio:1}
+.cart .l small{color:var(--muted);display:block}
+.cart .l .q{display:flex;gap:10px;margin-top:4px}
+.cart .l .q button{text-decoration:underline}
+.cart .ft{padding:20px;border-top:1px solid var(--line)}
+.cart .ft .t{display:flex;justify-content:space-between;font-weight:600;margin-bottom:4px}
+.cart .ft small{color:var(--muted);display:block;margin-bottom:12px}
+.cart .ft label{display:flex;justify-content:space-between;padding:6px 0;cursor:pointer}
+.cart .ft .add{width:100%;margin-top:12px;padding:12px}
+.empty{padding:40px 0;color:var(--muted)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
 .ov.on{opacity:1;pointer-events:auto}
-.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);width:min(480px,92vw);max-height:90vh;overflow:auto;background:#fff;border-radius:10px;z-index:50;padding:28px;opacity:0;pointer-events:none;transition:all .25s}
-.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
-.modal h2{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:16px}
-.x{position:absolute;top:14px;right:16px;font-size:26px;line-height:1}
-.item{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.item .pic{aspect-ratio:1;background:var(--ecru);border-radius:5px;overflow:hidden}
-.item .pic .media svg{width:90%}
-.item small{display:block;color:var(--muted);font-size:13px}
-.qty{display:inline-flex;align-items:center;border:1px solid #cfc8b9;border-radius:4px;height:36px;margin-top:6px}
-.qty button{width:34px;height:100%}
-.qty span{width:26px;text-align:center;font-size:14px}
-.ship{display:grid;gap:8px;margin:18px 0}
-.ship label{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:5px;padding:13px 14px;font-size:14px;cursor:pointer}
-.ship input{accent-color:var(--marine);margin-right:10px}
-.tot{display:flex;justify-content:space-between;font-size:15px;padding:6px 0}
-.tot.big{font-weight:600;font-size:17px;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
-.modal .btn{width:100%;margin-top:16px}
-.fine{font-size:12.5px;color:var(--muted);margin-top:12px}
-.done{display:none}
+.msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border:1px solid var(--ink);padding:26px;width:min(400px,90vw);z-index:60;display:none}
+.msg.on{display:block}
+.msg button{margin-top:16px;border:1px solid var(--ink);padding:8px 14px}
 </style>
 </head>
 <body>
 
-<div class="bar" id="bar"><div class="c">
-  <a href="#" class="wm">Low Key</a>
-  <div class="right"><span class="p">Drop 01 · 35 €</span><a href="#acheter" class="btn">Précommander</a></div>
-</div></div>
-
-<header class="hero">
-  <div class="c">
+<header>
+  <div class="wrap">
     <div>
-      <div class="visual"><span class="num">Drop 01 · série numérotée</span><div class="media" id="hero-media"></div><span class="tag">Visuels co-créés avec l'IA</span></div>
-      <div class="dots" id="dots"></div>
+      <a href="#" class="logo">Low Key</a>
+      <div class="intro">drop 01 · précommande ouverte · fabriquée seulement si tu la commandes.</div>
     </div>
-    <div>
-      <div class="eb">Une seule casquette. Faite pour durer.</div>
-      <h1 class="h">Produite pour toi. Pas pour un stock.</h1>
-      <p class="lead">Coton bio, rien sur le devant, trois vraies tailles. On la fabrique seulement quand tu la commandes, et elle porte un numéro.</p>
-      <div class="buy" id="acheter">
-        <div class="top"><b>35 €</b><span>Livraison offerte en point relais</span></div>
-        <div class="lbl"><span>Ta taille</span><a href="#taille">Je ne connais pas ma taille</a></div>
-        <div class="sizes">
-          <button class="sz" data-s="S"><b>S</b><small>54-55 cm</small></button>
-          <button class="sz" data-s="M"><b>M</b><small>56-57 cm</small></button>
-          <button class="sz" data-s="L"><b>L</b><small>58-59 cm</small></button>
-        </div>
-        <div class="hint"></div>
-        <button class="btn" data-buy>Précommander ma casquette</button>
-        <div class="reass"><span>Expédiée env. 3 semaines après le drop</span><span>Annulable jusqu'à la fermeture</span><span>Échange gratuit 30 jours</span></div>
-      </div>
-    </div>
+    <nav>
+      <a href="#produit"><b>shop</b></a>
+      <a href="#a-propos">à propos</a>
+      <a href="#taille">taille</a>
+      <a href="#precommande">précommande</a>
+      <a href="#faq">f.a.q.</a>
+      <a href="#livraison">livraison</a>
+      <button id="open-cart">panier (<span id="n">0</span>)</button>
+    </nav>
   </div>
 </header>
 
-<div class="strip"><div class="c">
-  <p>Pas de logo sur le devant, pas de stock dans un entrepôt, pas de soldes en janvier. <em>Juste une casquette bien faite, à ta taille.</em></p>
-</div></div>
+<main class="wrap">
+  <div class="grid" id="grid"></div>
 
-<section class="details">
-  <div class="c">
-    <div class="head">
-      <div class="eb">Ceux qui savent, savent</div>
-      <h2 class="h h2">Rien sur le devant. Deux détails qu'on remarque de près.</h2>
-      <p class="lead">Un logo qui se voit de loin, c'est une publicité. Le nôtre se trouve en regardant bien.</p>
-    </div>
-    <div class="card"><div class="art" id="art-visor"></div><div class="txt"><h3>Le dessous terracotta</h3><p>Le dessous de la visière est terracotta, avec « LOW KEY » écrit en lettres fines. Invisible de face, il apparaît quand tu lèves la tête.</p></div></div>
-    <div class="card"><div class="art" id="art-back"></div><div class="txt"><h3>La boucle nœud</h3><p>La fermeture arrière est une boucle en laiton massif en forme de nœud, notre logo. Elle se patine avec le temps, comme une clé qu'on garde.</p></div></div>
-  </div>
-</section>
-
-<section class="size" id="taille">
-  <div class="c">
+  <section id="produit">
     <div>
-      <div class="eb">Une vraie taille</div>
-      <h2 class="h h2">Fini la sangle qui dépasse.</h2>
-      <p class="lead">La plupart des casquettes sont en taille unique, pensée pour les grandes têtes. La nôtre existe en trois tailles, mesurées en centimètres. Elle tient à vélo, au vent, sans serrer.</p>
+      <div class="big"><div class="media" id="big"></div><span class="ai">visuels co-créés avec l'ia</span></div>
+      <div class="minis" id="minis"></div>
     </div>
-    <div>
-      <div class="scale" id="scale">
-        <div data-s="S"><b>S</b><span>54-55 cm</span></div>
-        <div data-s="M"><b>M</b><span>56-57 cm</span></div>
-        <div data-s="L"><b>L</b><span>58-59 cm</span></div>
+    <div class="pinfo">
+      <div class="status">précommande · drop 01</div>
+      <h1>casquette drop 01</h1>
+      <div class="col">marine / dessous terracotta</div>
+      <div class="price">35 €</div>
+      <p>6 pans. sergé de coton bio. rien sur le devant.</p>
+      <p>dessous de visière terracotta, « <span class="up">LOW KEY</span> » écrit fin. boucle arrière en laiton, en forme de nœud.</p>
+      <p>numéro de série brodé à l'intérieur. fabriquée au portugal après la fermeture du drop.</p>
+      <div class="row">
+        <select id="size" aria-label="taille">
+          <option value="">taille</option>
+          <option value="S">s · 54-55 cm</option>
+          <option value="M">m · 56-57 cm</option>
+          <option value="L">l · 58-59 cm</option>
+        </select>
+        <button class="add" id="add">ajouter au panier</button>
       </div>
-      <div class="calc">
-        <label for="cm">Ton tour de tête</label>
-        <div class="r"><input id="cm" type="number" step="0.5" min="45" max="70" placeholder="56"> cm <span class="out" id="cm-out"></span></div>
-        <small>Mètre ruban souple, 1 cm au-dessus des sourcils, sans serrer. Entre deux tailles, prends la plus grande.</small>
+      <div class="warn" id="warn"></div>
+      <p style="color:var(--muted)">expédiée environ 3 semaines après la fermeture du drop. annulable jusque-là. échange de taille gratuit 30 jours.</p>
+      <div class="links"><a href="#taille">guide des tailles</a><a href="#livraison">livraison et retours</a><a href="#entretien">entretien</a></div>
+    </div>
+  </section>
+
+  <div class="info">
+    <section class="block" id="a-propos">
+      <h2>à propos</h2>
+      <div class="body">
+        <p>low key fait une casquette. une seule, bien faite, à ta taille.</p>
+        <p>pas de logo sur le devant : on la reconnaît au dessous terracotta de la visière et à la boucle nœud, de près. pas de stock : on fabrique ce qui est commandé, plus 5 % par taille pour les échanges. pas de soldes : 35 €, pour tout le monde, tout le temps.</p>
+        <p>pour celles et ceux qui achètent moins, mais mieux. au marché le samedi, à vélo en semaine, au bord du canal le soir, sur la plage l'été. et l'été suivant.</p>
       </div>
-    </div>
+    </section>
+
+    <section class="block" id="taille">
+      <h2>taille</h2>
+      <div class="body">
+        <p>trois vraies tailles, pas de sangle. mesure ton tour de tête au mètre ruban, 1 cm au-dessus des sourcils, sans serrer. entre deux tailles, prends la plus grande.</p>
+        <table class="tbl"><tr><th>taille</th><th>tour de tête</th></tr><tr><td>s</td><td>54-55 cm</td></tr><tr><td>m</td><td>56-57 cm</td></tr><tr><td>l</td><td>58-59 cm</td></tr></table>
+        <div class="calc"><label for="cm">ton tour de tête :</label><input id="cm" type="number" step="0.5" min="45" max="70" placeholder="56"> cm <b id="cm-out"></b></div>
+      </div>
+    </section>
+
+    <section class="block" id="precommande">
+      <h2>précommande</h2>
+      <div class="body">
+        <ol>
+          <li>le drop est ouvert 3 semaines. tu choisis ta taille, tu paies par carte en une fois.</li>
+          <li>le drop ferme. les commandes fixent la production. ta casquette reçoit son numéro.</li>
+          <li>elle est fabriquée au portugal. un e-mail à chaque étape.</li>
+          <li>tu la reçois environ 3 semaines après, dans une pochette en coton recyclé, avec ta carte numérotée. aucun plastique.</li>
+        </ol>
+        <p>la série n'est jamais rééditée à l'identique.</p>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <h2>f.a.q.</h2>
+      <div class="body">
+        <dl>
+          <dt>pourquoi attendre ?</dt><dd>parce qu'on ne fabrique que ce qui est commandé. zéro invendu, zéro surplus.</dd>
+          <dt>je peux annuler ?</dt><dd>oui, jusqu'à la fermeture du drop. remboursement intégral.</dd>
+          <dt>série numérotée ?</dt><dd>chaque casquette porte son propre numéro, brodé à l'intérieur.</dd>
+          <dt>petit tour de tête ?</dt><dd>c'est pour ça qu'il existe un s. la plupart des tailles uniques sont trop grandes en dessous de 56 cm.</dd>
+          <dt>version enfant ?</dt><dd>pas pour le drop 01.</dd>
+          <dt>j'ai raté le drop ?</dt><dd>inscris-toi plus bas : les abonnés précommandent 24 h avant tout le monde.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block" id="livraison">
+      <h2>livraison et retours</h2>
+      <div class="body">
+        <table class="tbl"><tr><th>mode</th><th>prix</th></tr><tr><td>point relais</td><td>offert</td></tr><tr><td>domicile (colissimo)</td><td>4,90 €</td></tr></table>
+        <p>france métropolitaine. retour sous 30 jours, casquette non portée, gratuit en point relais, remboursé sous 14 jours. échange de taille gratuit. forme garantie 2 ans.</p>
+      </div>
+    </section>
+
+    <section class="block" id="entretien">
+      <h2>entretien</h2>
+      <div class="body"><p>brosse à sec. une tache : à la main, eau froide, savon doux. jamais en machine. sèche-la posée sur un bol. la boucle se patine, c'est normal.</p></div>
+    </section>
+
+    <section class="block" id="newsletter">
+      <h2>mailing list</h2>
+      <div class="body">
+        <p style="margin-bottom:10px">un e-mail par drop. 24 h avant les autres.</p>
+        <form class="news" id="news"><input type="email" required placeholder="e-mail" aria-label="e-mail"><button type="submit">s'inscrire</button></form>
+        <p id="news-ok" style="display:none;margin-top:8px;color:var(--muted)">merci. site de démonstration : ton adresse n'est pas enregistrée.</p>
+      </div>
+    </section>
   </div>
-</section>
+</main>
 
-<section class="wait">
-  <div class="c">
-    <div>
-      <div class="eb">Trois semaines d'attente</div>
-      <h2 class="h h2">Des années de port.</h2>
-      <p class="lead">On ne fabrique pas à l'avance. Tu précommandes, le drop ferme, on lance la production. C'est un peu plus long. C'est surtout zéro invendu.</p>
-    </div>
-    <ol class="steps">
-      <li><div><h3>Tu précommandes ta taille</h3><p>Le drop reste ouvert trois semaines. Tu peux annuler jusqu'à sa fermeture.</p></div></li>
-      <li><div><h3>Le drop ferme, ta casquette reçoit son numéro</h3><p>Les commandes par taille fixent exactement la production.</p></div></li>
-      <li><div><h3>Elle est fabriquée au Portugal</h3><p>Dans un atelier partenaire. Un e-mail te tient au courant à chaque étape.</p></div></li>
-      <li><div><h3>Tu la reçois, environ 3 semaines après</h3><p>Dans une pochette en coton recyclé, avec ta carte numérotée. Aucun plastique.</p></div></li>
-    </ol>
-    <div class="facts">
-      <div><b>0</b><span>casquette produite sans commande, à part une réserve de 5 % par taille pour les échanges</span></div>
-      <div><b>100 %</b><span>sergé de coton bio certifié GOTS, bandeau en coton, boucle en laiton massif</span></div>
-      <div><b>1 prix</b><span>35 € pour tout le monde. Pas de soldes, pas de Black Friday, pas de code promo</span></div>
-    </div>
+<footer>
+  <div class="wrap">
+    <nav><a href="#a-propos">à propos</a><a href="#taille">taille</a><a href="#faq">f.a.q.</a><a href="#livraison">livraison</a><a href="#newsletter">mailing list</a></nav>
+    <p style="max-width:560px">© 2026 low key · paris. projet étudiant kedge · ai-driven marketing 2026-27 · groupe n°2. marque fictive : aucune commande ni aucun paiement n'est enregistré. visuels et logo co-créés avec l'ia, choisis et retouchés par l'équipe.</p>
   </div>
-</section>
-
-<section class="moments">
-  <div class="c">
-    <div class="eb">Elle te suit</div>
-    <h2 class="h h2">Pas une casquette de saison.</h2>
-    <p class="lead">Pensée pour être portée souvent, longtemps, et avec tout.</p>
-    <div class="mgrid">
-      <div class="m" style="background:var(--marine)"><span class="when">Samedi matin</span><h3>Au marché, le panier sur le porte-bagages.</h3></div>
-      <div class="m" style="background:var(--terra)"><span class="when">En semaine</span><h3>À vélo, entre l'atelier et le rendez-vous.</h3></div>
-      <div class="m" style="background:var(--sapin)"><span class="when">En fin de journée</span><h3>Au bord du canal, quand le soleil reste bas.</h3></div>
-      <div class="m" style="background:#7A6A4F"><span class="when">En juillet</span><h3>Sur la plage avec les enfants. Et l'été suivant.</h3></div>
-    </div>
-  </div>
-</section>
-
-<section class="prom">
-  <div class="c">
-    <div class="eb">Sans risque</div>
-    <h2 class="h h2">Si ça ne va pas, on arrange.</h2>
-    <div class="grid">
-      <div><h3>Échange de taille gratuit</h3><p>Sous 30 jours, casquette non portée. On garde une réserve dans chaque taille pour ça.</p></div>
-      <div><h3>Retour sous 30 jours</h3><p>Gratuit en point relais. Remboursement sous 14 jours après réception.</p></div>
-      <div><h3>Forme garantie 2 ans</h3><p>Si elle se déforme, on la remplace.</p></div>
-      <div><h3>Annulation possible</h3><p>Jusqu'à la fermeture du drop, remboursement intégral.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="faq">
-  <div class="c">
-    <div class="eb" style="text-align:center">Questions</div>
-    <h2 class="h h2" style="text-align:center;margin-bottom:30px">Avant de précommander</h2>
-    <details><summary>Pourquoi je dois attendre ?</summary><p>Parce qu'on ne fabrique que ce qui est commandé. L'attente, c'est le prix du zéro surplus. Tu peux annuler jusqu'à la fermeture du drop.</p></details>
-    <details><summary>Que veut dire « série numérotée » ?</summary><p>Chaque casquette du Drop 01 porte son propre numéro, brodé à l'intérieur. La série n'est jamais rééditée à l'identique.</p></details>
-    <details><summary>Elle convient aux petits tours de tête ?</summary><p>Oui. C'est pour ça qu'elle existe en S : la plupart des tailles uniques sont trop grandes pour un tour de tête de 54-55 cm.</p></details>
-    <details><summary>Et pour les enfants ?</summary><p>Pas de version enfant pour le Drop 01. Le S convient à partir d'un tour de tête de 54 cm.</p></details>
-    <details><summary>Comment l'entretenir ?</summary><p>Brosse à sec, lavage à la main à l'eau froide pour une tache, jamais en machine. Sèche-la posée sur un bol pour garder sa forme.</p></details>
-    <details><summary>Où est-ce que vous livrez ?</summary><p>En France métropolitaine. Point relais offert, domicile 4,90 €.</p></details>
-  </div>
-</section>
-
-<section class="final">
-  <div class="c">
-    <div class="eb" style="color:#E3A58E">Drop 01 · précommande ouverte trois semaines</div>
-    <h2 class="h h2">La tienne n'existe pas encore.<br>Il ne manque que ta taille.</h2>
-    <p>35 € · coton bio · fabriquée au Portugal · livraison offerte en point relais</p>
-    <div class="sizes">
-      <button class="sz" data-s="S"><b>S</b><small>54-55 cm</small></button>
-      <button class="sz" data-s="M"><b>M</b><small>56-57 cm</small></button>
-      <button class="sz" data-s="L"><b>L</b><small>58-59 cm</small></button>
-    </div>
-    <div class="hint"></div>
-    <button class="btn light" data-buy>Précommander ma casquette</button>
-  </div>
-</section>
-
-<section class="news">
-  <div class="c">
-    <h2 class="h h2" style="font-size:clamp(28px,3.4vw,40px)">Le prochain drop, 24 h avant les autres.</h2>
-    <p class="lead" style="margin:0 auto">Un e-mail par drop. Pas plus.</p>
-    <form id="news"><input type="email" required placeholder="Ton adresse e-mail" aria-label="Adresse e-mail"><button type="submit">S'inscrire</button></form>
-    <div class="ok" id="news-ok">Merci ! Site de démonstration : ton adresse n'est pas enregistrée.</div>
-  </div>
-</section>
-
-<footer><div class="c">
-  <span class="wm">Low Key</span>
-  <p>Projet étudiant · KEDGE · AI-driven marketing 2026-27 · groupe n°2. Low Key est une marque fictive : aucune commande ni aucun paiement n'est enregistré. Visuels et logo co-créés avec l'IA, puis choisis et retouchés par l'équipe.</p>
-</div></footer>
-
-<div class="mbar" id="mbar"><b>35 €</b><a href="#acheter" class="btn">Précommander</a></div>
+</footer>
 
 <div class="ov" id="ov"></div>
-<div class="modal" id="modal" role="dialog" aria-label="Ta précommande">
-  <button class="x" id="close" aria-label="Fermer">×</button>
-  <div id="step1">
-    <h2>Ta précommande</h2>
-    <div class="item">
-      <div class="pic" id="mini"></div>
-      <div><b style="font-weight:500">Casquette Drop 01</b><small id="m-size"></small><div class="qty"><button id="qm" aria-label="Moins">−</button><span id="qv">1</span><button id="qp" aria-label="Plus">+</button></div></div>
-      <b style="font-weight:500" id="m-line">35,00 €</b>
-    </div>
-    <div class="ship">
-      <label><span><input type="radio" name="ship" value="0" checked>Point relais</span><span>Offert</span></label>
-      <label><span><input type="radio" name="ship" value="4.9">Domicile (Colissimo)</span><span>4,90 €</span></label>
-    </div>
-    <div class="tot"><span>Sous-total</span><span id="m-sub"></span></div>
-    <div class="tot"><span>Livraison</span><span id="m-ship"></span></div>
-    <div class="tot big"><span>Total</span><span id="m-tot"></span></div>
-    <button class="btn" id="confirm">Confirmer la précommande</button>
-    <p class="fine">Expédition environ 3 semaines après la fermeture du drop · annulable jusque-là · échange de taille gratuit sous 30 jours.</p>
+<aside class="cart" id="cart" aria-label="panier">
+  <div class="hd"><span>panier</span><button id="close-cart">fermer</button></div>
+  <div class="ls" id="lines"></div>
+  <div class="ft" id="ft">
+    <label><span><input type="radio" name="ship" value="0" checked> point relais</span><span>offert</span></label>
+    <label><span><input type="radio" name="ship" value="4.9"> domicile</span><span>4,90 €</span></label>
+    <div class="t" style="margin-top:10px"><span>total</span><span id="tot"></span></div>
+    <small>paiement par carte en une fois. expédition env. 3 semaines après le drop.</small>
+    <button class="add" id="checkout">commander</button>
   </div>
-  <div class="done" id="step2">
-    <h2>Merci.</h2>
-    <p style="color:#444">Ce site est une démonstration réalisée pour un projet étudiant. Low Key est une marque fictive : aucune précommande n'a été passée et aucun paiement ne t'est demandé.</p>
-    <button class="btn" id="close2" style="margin-top:22px">Revenir au site</button>
-  </div>
-</div>
+</aside>
+<div class="msg" id="msg"><b>merci.</b><p style="margin-top:8px">site de démonstration réalisé pour un projet étudiant. low key est une marque fictive : aucune précommande n'a été passée et aucun paiement ne t'est demandé.</p><button id="msg-ok">fermer</button></div>
 
-<template id="svg-side"><svg viewBox="0 0 600 460" aria-label="Casquette Low Key de profil"><ellipse cx="300" cy="392" rx="230" ry="18" fill="#111" opacity=".07"/><path d="M150 300 C95 306 48 326 28 350 C110 360 205 344 262 316 Z" fill="#9A5440"/><path d="M150 304 C142 180 225 96 330 92 C442 88 520 168 524 300 C470 318 230 322 150 304 Z" fill="#23324A"/><path d="M330 92 C300 150 286 230 290 314" fill="none" stroke="#9A5440" stroke-width="2" stroke-dasharray="6 6"/><path d="M330 92 C392 140 428 220 436 312" fill="none" stroke="#9A5440" stroke-width="2" stroke-dasharray="6 6"/><path d="M330 92 C250 120 200 200 196 308" fill="none" stroke="#9A5440" stroke-width="2" stroke-dasharray="6 6" opacity=".6"/><circle cx="262" cy="170" r="4" fill="#1a2538"/><circle cx="398" cy="168" r="4" fill="#1a2538"/><ellipse cx="330" cy="92" rx="16" ry="7" fill="#1a2538"/><path d="M150 304 C230 322 470 318 524 300 L524 312 C470 330 230 334 150 316 Z" fill="#1a2538"/><path d="M150 304 C95 308 50 326 28 350 C60 336 108 320 152 316 Z" fill="#23324A"/><g transform="translate(500 296)"><circle r="20" fill="none" stroke="#B08D57" stroke-width="6"/><circle r="8" fill="none" stroke="#C9A66B" stroke-width="4"/><path d="M-14 -14 L14 14 M14 -14 L-14 14" stroke="#8C6B3C" stroke-width="3"/></g></svg></template>
-<template id="svg-visor"><svg viewBox="0 0 600 460" aria-label="Dessous de visière terracotta avec LOW KEY"><ellipse cx="300" cy="250" rx="250" ry="150" fill="#23324A"/><ellipse cx="300" cy="262" rx="232" ry="132" fill="#9A5440"/><path d="M70 262 A232 132 0 0 1 530 262" fill="none" stroke="#E3A58E" stroke-width="2" stroke-dasharray="7 7" opacity=".7"/><text x="300" y="275" text-anchor="middle" font-family="Inter, sans-serif" font-weight="200" font-size="26" letter-spacing="14" fill="#F5F2EA">LOW KEY</text></svg></template>
-<template id="svg-back"><svg viewBox="0 0 600 460" aria-label="Dos de la casquette avec la boucle nœud"><path d="M110 330 C100 170 190 90 300 88 C410 90 500 170 490 330 Z" fill="#23324A"/><path d="M300 88 L300 330" stroke="#9A5440" stroke-width="2" stroke-dasharray="6 6"/><path d="M110 330 C230 352 370 352 490 330 L490 344 C370 366 230 366 110 344 Z" fill="#1a2538"/><path d="M235 330 C235 280 365 280 365 330 Z" fill="#EDE6D6"/><rect x="190" y="322" width="220" height="16" rx="3" fill="#1a2538"/><g transform="translate(300 330)"><circle r="30" fill="none" stroke="#B08D57" stroke-width="8"/><circle r="12" fill="none" stroke="#C9A66B" stroke-width="5"/><path d="M-21 -21 L21 21 M21 -21 L-21 21" stroke="#8C6B3C" stroke-width="4"/></g></svg></template>
+<template id="svg-side"><svg viewBox="0 0 600 460" aria-label="casquette de profil"><path d="M150 300 C95 306 48 326 28 350 C110 360 205 344 262 316 Z" fill="#9A5440"/><path d="M150 304 C142 180 225 96 330 92 C442 88 520 168 524 300 C470 318 230 322 150 304 Z" fill="#23324A"/><path d="M330 92 C300 150 286 230 290 314" fill="none" stroke="#9A5440" stroke-width="2" stroke-dasharray="6 6"/><path d="M330 92 C392 140 428 220 436 312" fill="none" stroke="#9A5440" stroke-width="2" stroke-dasharray="6 6"/><path d="M330 92 C250 120 200 200 196 308" fill="none" stroke="#9A5440" stroke-width="2" stroke-dasharray="6 6" opacity=".6"/><circle cx="262" cy="170" r="4" fill="#1a2538"/><circle cx="398" cy="168" r="4" fill="#1a2538"/><ellipse cx="330" cy="92" rx="16" ry="7" fill="#1a2538"/><path d="M150 304 C230 322 470 318 524 300 L524 312 C470 330 230 334 150 316 Z" fill="#1a2538"/><path d="M150 304 C95 308 50 326 28 350 C60 336 108 320 152 316 Z" fill="#23324A"/><g transform="translate(500 296)"><circle r="20" fill="none" stroke="#B08D57" stroke-width="6"/><circle r="8" fill="none" stroke="#C9A66B" stroke-width="4"/><path d="M-14 -14 L14 14 M14 -14 L-14 14" stroke="#8C6B3C" stroke-width="3"/></g></svg></template>
+<template id="svg-visor"><svg viewBox="0 0 600 460" aria-label="dessous de visière"><ellipse cx="300" cy="250" rx="250" ry="150" fill="#23324A"/><ellipse cx="300" cy="262" rx="232" ry="132" fill="#9A5440"/><path d="M70 262 A232 132 0 0 1 530 262" fill="none" stroke="#E3A58E" stroke-width="2" stroke-dasharray="7 7" opacity=".7"/><text x="300" y="275" text-anchor="middle" font-family="Inter, sans-serif" font-weight="200" font-size="26" letter-spacing="14" fill="#F5F2EA">LOW KEY</text></svg></template>
+<template id="svg-back"><svg viewBox="0 0 600 460" aria-label="dos avec la boucle nœud"><path d="M110 330 C100 170 190 90 300 88 C410 90 500 170 490 330 Z" fill="#23324A"/><path d="M300 88 L300 330" stroke="#9A5440" stroke-width="2" stroke-dasharray="6 6"/><path d="M110 330 C230 352 370 352 490 330 L490 344 C370 366 230 366 110 344 Z" fill="#1a2538"/><path d="M235 330 C235 280 365 280 365 330 Z" fill="#EDE6D6"/><rect x="190" y="322" width="220" height="16" rx="3" fill="#1a2538"/><g transform="translate(300 330)"><circle r="30" fill="none" stroke="#B08D57" stroke-width="8"/><circle r="12" fill="none" stroke="#C9A66B" stroke-width="5"/><path d="M-21 -21 L21 21 M21 -21 L-21 21" stroke="#8C6B3C" stroke-width="4"/></g></svg></template>
+<template id="svg-card"><svg viewBox="0 0 600 460" aria-label="carte numérotée du colis"><g transform="rotate(-4 300 225)"><rect x="110" y="95" width="380" height="260" fill="#EDE6D6"/><text x="140" y="140" font-family="Inter, sans-serif" font-size="13" letter-spacing="2" fill="#9A5440">DROP 01 · SÉRIE NUMÉROTÉE</text><text x="140" y="250" font-family="Georgia, serif" font-size="84" fill="#23324A">N° 047</text><text x="140" y="300" font-family="Georgia, serif" font-size="18" fill="#23324A">Produite pour toi. Pas pour un stock.</text></g></svg></template>
 
 <script>
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const euro = n => n.toFixed(2).replace('.', ',') + ' €';
-function media(svgId, file){
+const VIEWS = [
+  {svg:'svg-side', file:'images/cap-1.jpg', name:'casquette drop 01', sub:'profil'},
+  {svg:'svg-visor', file:'images/cap-2.jpg', name:'casquette drop 01', sub:'dessous de visière'},
+  {svg:'svg-back', file:'images/cap-3.jpg', name:'casquette drop 01', sub:'boucle nœud'},
+  {svg:'svg-card', file:'images/cap-4.jpg', name:'casquette drop 01', sub:'carte numérotée'}
+];
+function media(v){
   const box = document.createElement('div'); box.className = 'media';
-  box.appendChild(document.getElementById(svgId).content.cloneNode(true));
-  if (file){ const img = new Image(); img.onload = () => { box.innerHTML = ''; img.alt = 'Casquette Low Key'; box.appendChild(img); }; img.src = file; }
+  box.appendChild(document.getElementById(v.svg).content.cloneNode(true));
+  const img = new Image(); img.onload = () => { box.innerHTML = ''; img.alt = 'casquette low key'; box.appendChild(img); }; img.src = v.file;
   return box;
 }
-const SLIDES = [['svg-side','images/cap-1.jpg'],['svg-visor','images/cap-2.jpg'],['svg-back','images/cap-3.jpg']];
-function slide(i){ $('#hero-media').replaceWith(Object.assign(media(...SLIDES[i]), {id:'hero-media'})); $$('#dots button').forEach((d,k) => d.classList.toggle('on', k===i)); }
-SLIDES.forEach((_,i) => { const d = document.createElement('button'); d.setAttribute('aria-label','Vue '+(i+1)); d.onclick = () => slide(i); $('#dots').appendChild(d); });
-slide(0);
-$('#art-visor').appendChild(media('svg-visor','images/cap-2.jpg'));
-$('#art-back').appendChild(media('svg-back','images/cap-3.jpg'));
-$('#mini').appendChild(media('svg-side','images/cap-1.jpg'));
-
-let size = null, qty = 1, ship = 0;
-function setSize(s){
-  size = s;
-  $$('.sz').forEach(b => b.classList.toggle('on', b.dataset.s === s));
-  $$('#scale div').forEach(d => d.classList.toggle('on', d.dataset.s === s));
-  $$('.hint').forEach(h => h.textContent = '');
+function show(i){
+  $('#big').replaceWith(Object.assign(media(VIEWS[i]), {id:'big'}));
+  $$('#minis button').forEach((b,k) => b.classList.toggle('on', k===i));
+  $$('.tile').forEach((t,k) => t.classList.toggle('on', k===i));
 }
-$$('.sz').forEach(b => b.onclick = () => setSize(b.dataset.s));
-$$('#scale div').forEach(d => d.onclick = () => setSize(d.dataset.s));
+VIEWS.forEach((v,i) => {
+  const t = document.createElement('a'); t.href = '#produit'; t.className = 'tile';
+  const box = document.createElement('div'); box.className = 'img'; box.appendChild(media(v)); t.appendChild(box);
+  const p = document.createElement('p'); p.innerHTML = v.name + ' <span>· ' + v.sub + '</span>'; t.appendChild(p);
+  t.onclick = () => show(i); $('#grid').appendChild(t);
+  const m = document.createElement('button'); m.setAttribute('aria-label', v.sub); m.appendChild(media(v)); m.onclick = () => show(i); $('#minis').appendChild(m);
+});
+show(0);
+
+/* size calc */
 $('#cm').oninput = e => {
   const v = parseFloat(e.target.value); let s = null;
   if (v >= 54 && v < 56) s = 'S'; else if (v >= 56 && v < 58) s = 'M'; else if (v >= 58 && v < 60) s = 'L';
-  $('#cm-out').textContent = isNaN(v) ? '' : s ? '→ ta taille : ' + s : 'pas de taille adaptée pour ce drop';
-  if (s) setSize(s);
+  $('#cm-out').textContent = isNaN(v) ? '' : s ? '→ ' + s.toLowerCase() : 'pas de taille pour ce drop';
+  if (s) $('#size').value = s;
 };
 
-function totals(){
-  const sub = 35 * qty;
-  $('#qv').textContent = qty; $('#m-size').textContent = 'Marine / Terracotta · Taille ' + size;
-  $('#m-line').textContent = euro(sub); $('#m-sub').textContent = euro(sub);
-  $('#m-ship').textContent = ship ? euro(ship) : 'Offerte'; $('#m-tot').textContent = euro(sub + ship);
+/* cart */
+let cart = [], ship = 0;
+try { cart = JSON.parse(localStorage.getItem('lk')) || []; } catch(e) {}
+const save = () => { try { localStorage.setItem('lk', JSON.stringify(cart)); } catch(e) {} };
+function render(){
+  const n = cart.reduce((a,l) => a + l.q, 0); $('#n').textContent = n;
+  const ls = $('#lines'); ls.innerHTML = '';
+  $('#ft').style.display = n ? '' : 'none';
+  if (!n){ ls.innerHTML = '<div class="empty">panier vide.</div>'; return; }
+  cart.forEach((l,i) => {
+    const r = document.createElement('div'); r.className = 'l';
+    const p = document.createElement('div'); p.className = 'p'; p.appendChild(media(VIEWS[0])); r.appendChild(p);
+    const m = document.createElement('div');
+    m.innerHTML = 'casquette drop 01<small>taille ' + l.s.toLowerCase() + ' · précommande</small><div class="q"><button data-a="-">−</button><span>' + l.q + '</span><button data-a="+">+</button><button data-a="x">retirer</button></div>';
+    m.querySelector('[data-a="-"]').onclick = () => { l.q--; if (!l.q) cart.splice(i,1); save(); render(); };
+    m.querySelector('[data-a="+"]').onclick = () => { l.q = Math.min(5, l.q+1); save(); render(); };
+    m.querySelector('[data-a="x"]').onclick = () => { cart.splice(i,1); save(); render(); };
+    r.appendChild(m);
+    const pr = document.createElement('div'); pr.textContent = euro(35 * l.q); r.appendChild(pr);
+    ls.appendChild(r);
+  });
+  $('#tot').textContent = euro(35 * n + ship);
 }
-function openM(){ $('#step1').style.display = ''; $('#step2').style.display = 'none'; totals(); $('#ov').classList.add('on'); $('#modal').classList.add('on'); }
-function closeM(){ $('#ov').classList.remove('on'); $('#modal').classList.remove('on'); }
-$$('[data-buy]').forEach(b => b.onclick = () => {
-  if (!size){ const h = b.parentElement.querySelector('.hint'); if (h) h.textContent = "Choisis d'abord ta taille."; return; }
-  qty = 1; openM();
-});
-$('#qm').onclick = () => { qty = Math.max(1, qty-1); totals(); };
-$('#qp').onclick = () => { qty = Math.min(5, qty+1); totals(); };
-$$('input[name=ship]').forEach(r => r.onchange = () => { ship = parseFloat(r.value); totals(); });
-$('#confirm').onclick = () => { $('#step1').style.display = 'none'; $('#step2').style.display = 'block'; };
-$('#close').onclick = closeM; $('#close2').onclick = closeM; $('#ov').onclick = closeM;
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); });
-
-const buyBox = $('.buy');
-window.addEventListener('scroll', () => {
-  $('#bar').classList.toggle('s', scrollY > 10);
-  $('#mbar').classList.toggle('on', buyBox.getBoundingClientRect().bottom < 0);
-});
+function openCart(){ $('#cart').classList.add('on'); $('#ov').classList.add('on'); }
+function closeAll(){ $('#cart').classList.remove('on'); $('#ov').classList.remove('on'); $('#msg').classList.remove('on'); }
+$('#add').onclick = () => {
+  const s = $('#size').value;
+  if (!s){ $('#warn').textContent = 'choisis une taille.'; return; }
+  $('#warn').textContent = '';
+  const l = cart.find(x => x.s === s); if (l) l.q = Math.min(5, l.q+1); else cart.push({s, q:1});
+  save(); render();
+  const b = $('#add'); b.textContent = 'ajouté'; b.classList.add('done');
+  setTimeout(() => { b.textContent = 'ajouter au panier'; b.classList.remove('done'); }, 1400);
+  openCart();
+};
+$('#open-cart').onclick = openCart; $('#close-cart').onclick = closeAll; $('#ov').onclick = closeAll;
+$$('input[name=ship]').forEach(r => r.onchange = () => { ship = parseFloat(r.value); render(); });
+$('#checkout').onclick = () => { $('#cart').classList.remove('on'); $('#msg').classList.add('on'); $('#ov').classList.add('on'); };
+$('#msg-ok').onclick = closeAll;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 $('#news').onsubmit = e => { e.preventDefault(); $('#news-ok').style.display = 'block'; };
+render();
 </script>
 </body>
 </html>
