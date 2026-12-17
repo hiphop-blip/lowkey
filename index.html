@@ -418,6 +418,7 @@ footer .legal{margin-top:40px}
 <section class="moments">
   <div class="c">
     <h2 class="display reveal">Pas une casquette <em>de saison.</em></h2>
+    <p class="reveal" style="font-size:18px;color:#c9cdd6;margin-top:14px">La même, au printemps, en été, en automne et en hiver.</p>
     <div class="cards" id="cards"></div>
   </div>
 </section>
@@ -520,11 +521,11 @@ media('svg-side', 'images/cap-1.jpg', $('#mini'));
 
 /* moment cards (photos optional: images/moment-1.jpg ...) */
 const MOMENTS = [
-  ['Le matin','Dans les rues pavées, en allant au marché.','#9A5440'],
-  ['L\'après-midi','Un café au bord du canal, le colis pas encore ouvert.','#EDE6D6'],
-  ['Le soir','Quai de Valmy, quand le soleil reste bas.','#1F3D2B'],
-  ['Le dimanche','Posée sur le rebord, face aux toits.','#B08D57']
-];
+  ['Printemps','Sous les cerisiers du canal Saint-Martin.','#9A5440'],
+  ['Été','Chemise en lin, soleil haut, visière basse.','#EDE6D6'],
+  ['Automne','Les feuilles sur les pavés, la même casquette.','#1F3D2B'],
+  ['Hiver','Un café au bord de l\'eau, sous la neige.','#B08D57']
+]
 MOMENTS.forEach((m,i) => {
   const c = document.createElement('div'); c.className = 'card reveal'; c.style.background = m[2];
   if (m[2] === '#EDE6D6') c.style.color = '#23324A';
