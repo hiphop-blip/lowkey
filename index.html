@@ -262,6 +262,44 @@ footer .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 .tot.big{font-family:var(--serif);font-weight:900;font-size:26px;color:var(--marine);border-top:1px solid #dcd4c4;padding-top:14px;margin-top:6px}
 .modal .pill{width:100%;justify-content:center;margin-top:18px}
 .fine{font-size:12.5px;color:#6b665c;margin-top:12px}
+
+.hero{min-height:88vh;padding:110px 0 60px}
+.hero h1{font-size:clamp(60px,8.6vw,136px)}
+.shop{padding:90px 0}
+.band{height:56vh;min-height:380px}
+.band .c{padding-bottom:50px}
+.duo{padding:90px 0 0;background:var(--paper)}
+.duo .c{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.dcard{border-radius:32px;overflow:hidden;color:var(--paper);display:grid;grid-template-columns:1fr 1fr}
+.dimg{min-height:340px;display:flex;align-items:center;justify-content:center}
+.dimg .media{width:100%;height:100%}
+.dimg img{width:100%;height:100%;object-fit:cover}
+.dtx{padding:34px 30px;display:flex;flex-direction:column;justify-content:center}
+.dtx .n{font-family:var(--serif);font-weight:900;font-size:44px;opacity:.35;line-height:1}
+.dtx h2{font-size:clamp(30px,2.8vw,44px);margin:10px 0 12px}
+.dtx h2 em{font-style:italic;color:var(--ecru)}
+.dtx p{font-size:15px;opacity:.9}
+@media(max-width:1000px){.duo .c{grid-template-columns:1fr}}
+@media(max-width:560px){.dcard{grid-template-columns:1fr}}
+.size{padding:90px 0}
+.size .head{margin-bottom:34px}
+.size h2{font-size:clamp(40px,5vw,72px)}
+.letter{padding:22px 10px 18px;border-radius:24px}
+.letter b{font-size:clamp(64px,7vw,104px)}
+.calc{margin-top:26px}
+.wait{padding:90px 0 40px}
+.wait h2{font-size:clamp(40px,5vw,76px)}
+.tl{margin-top:40px}
+.moments{padding:90px 0}
+.moments h2{font-size:clamp(40px,5vw,76px)}
+.cards{margin-top:40px}
+.card{aspect-ratio:4/5}
+.card:nth-child(even){transform:rotate(2deg)}
+.faq{padding:80px 0}
+.final{padding:100px 0}
+.final h2{font-size:clamp(46px,6.5vw,104px)}
+footer{padding:60px 0 30px}
+footer .legal{margin-top:40px}
 </style>
 </head>
 <body>
@@ -339,31 +377,12 @@ footer .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
   </div>
 </section>
 
-<div class="marq alt"><div class="track" id="m2"></div></div>
-
 <section class="band"><img src="images/band-toits.jpg" alt="Deux casquettes Low Key sur un rebord de fenêtre face aux toits de Paris" data-par><div class="c"><div class="eb reveal" style="color:var(--terra-l)">Ceux qui savent, savent</div><h2 class="display reveal" style="margin-top:14px">Rien sur<br>le <em>devant.</em></h2></div><span class="ai">Photo générée par IA</span></section>
 
-<section class="detail d1" id="details">
-  <div class="num">01</div>
+<section class="duo" id="details">
   <div class="c">
-    <div class="reveal">
-      <div class="eb">Ceux qui savent, savent</div>
-      <h2 class="display" style="margin-top:16px">Le dessous<br><em>terracotta.</em></h2>
-      <p>Rien sur le devant. Le dessous de la visière est terracotta, avec « LOW KEY » écrit en lettres fines. Invisible de face, il apparaît quand tu lèves la tête.</p>
-    </div>
-    <div class="art reveal" id="art1"></div>
-  </div>
-</section>
-
-<section class="detail d2">
-  <div class="num">02</div>
-  <div class="c">
-    <div class="reveal">
-      <div class="eb">Notre logo, sans lettres</div>
-      <h2 class="display" style="margin-top:16px">La boucle<br><em>nœud.</em></h2>
-      <p>La fermeture arrière est une boucle en laiton massif en forme de nœud. C'est notre seul logo : on ne le voit que de dos, et de près. Il se patine avec le temps.</p>
-    </div>
-    <div class="art reveal" id="art2"></div>
+    <div class="dcard reveal" style="background:var(--terra)"><div class="dimg" id="art1"></div><div class="dtx"><span class="n">01</span><h2 class="display">Le dessous <em>terracotta.</em></h2><p>Invisible de face. « LOW KEY » écrit fin sous la visière, il apparaît quand tu lèves la tête.</p></div></div>
+    <div class="dcard reveal" style="background:var(--sapin)"><div class="dimg" id="art2"></div><div class="dtx"><span class="n">02</span><h2 class="display">La boucle <em>nœud.</em></h2><p>Notre seul logo, en laiton massif. On ne le voit que de dos, et de près.</p></div></div>
   </div>
 </section>
 
@@ -371,7 +390,7 @@ footer .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
   <div class="c">
     <div class="head reveal">
       <div class="eb" style="color:var(--terra)">Une vraie taille</div>
-      <h2 class="display" style="margin-top:16px">Fini la sangle<br>qui dépasse.</h2>
+      <h2 class="display" style="margin-top:16px">Fini la sangle qui dépasse.</h2>
       <p>La plupart des casquettes sont en taille unique, pensée pour les grandes têtes. La nôtre existe en trois tailles, mesurées en centimètres. Elle tient à vélo, au vent, sans serrer.</p>
     </div>
     <div class="letters reveal">
@@ -386,37 +405,20 @@ footer .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 
 <section class="wait" id="attente">
   <div class="c">
-    <h2 class="display reveal">Trois semaines<br>d'attente.<br><em>Des années</em><br><em>de port.</em></h2>
+    <h2 class="display reveal">Trois semaines d'attente.<br><em>Des années de port.</em></h2>
     <div class="tl reveal">
       <div><b>01</b><h3>Tu précommandes</h3><p>Le drop reste ouvert trois semaines. Annulable jusqu'à sa fermeture.</p></div>
       <div><b>02</b><h3>Le drop ferme</h3><p>Les commandes fixent la production. Ta casquette reçoit son numéro.</p></div>
       <div><b>03</b><h3>On la fabrique</h3><p>Au Portugal, dans un atelier partenaire. Un e-mail à chaque étape.</p></div>
       <div><b>04</b><h3>Tu la reçois</h3><p>Environ trois semaines après, dans une pochette en coton recyclé.</p></div>
     </div>
-    <div class="facts">
-      <div class="fact reveal" style="background:var(--marine)"><b>0</b><p>casquette produite sans commande, à part 5 % par taille gardés pour les échanges.</p></div>
-      <div class="fact reveal" style="background:var(--sapin)"><b>100%</b><p>sergé de coton bio certifié GOTS. Bandeau en coton, boucle en laiton massif.</p></div>
-      <div class="fact reveal" style="background:var(--terra)"><b>1 prix</b><p>35 € pour tout le monde. Pas de soldes, pas de Black Friday, pas de code promo.</p></div>
-    </div>
   </div>
 </section>
 
 <section class="moments">
   <div class="c">
-    <h2 class="display reveal">Pas une casquette<br><em>de saison.</em></h2>
+    <h2 class="display reveal">Pas une casquette <em>de saison.</em></h2>
     <div class="cards" id="cards"></div>
-  </div>
-</section>
-
-<section class="teaser">
-  <div class="c">
-    <div class="ph reveal"><img src="images/drop02.jpg" alt="Deux casquettes Low Key retournées, dessous terracotta et dessous vert sapin"><div class="soon">Drop<br>02</div></div>
-    <div class="reveal">
-      <div class="eb" style="color:var(--terra-l)">Déjà en préparation</div>
-      <h2 class="display" style="margin-top:16px">Le prochain<br>sera <em>vert sapin.</em></h2>
-      <p>Même casquette, nouveau dessous de visière. Il ouvrira après la fermeture du Drop 01. Les abonnés à la newsletter le précommandent 24 h avant tout le monde.</p>
-      <a href="#news" class="pill paper">Être prévenu·e</a>
-    </div>
   </div>
 </section>
 
@@ -426,14 +428,10 @@ footer .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
     <details><summary>Que veut dire « série numérotée » ?<i>+</i></summary><p>Chaque casquette du Drop 01 porte son propre numéro, brodé à l'intérieur. La série n'est jamais rééditée à l'identique.</p></details>
     <details><summary>J'ai un petit tour de tête.<i>+</i></summary><p>C'est pour ça qu'elle existe en S. La plupart des tailles uniques sont trop grandes en dessous de 56 cm.</p></details>
     <details><summary>D'autres couleurs ?<i>+</i></summary><p>Le Drop 01 existe en marine avec dessous terracotta. Le prochain drop aura un dessous vert sapin : il sera annoncé à son ouverture.</p></details>
-    <details><summary>Et pour les enfants ?<i>+</i></summary><p>Pas de version enfant pour le Drop 01. Le S convient à partir de 54 cm de tour de tête.</p></details>
-    <details><summary>Comment l'entretenir ?<i>+</i></summary><p>Brosse à sec. Une tache : à la main, à l'eau froide, avec un savon doux. Jamais en machine. Sèche-la posée sur un bol.</p></details>
     <details><summary>Et si elle ne me va pas ?<i>+</i></summary><p>Échange de taille gratuit et retour sous 30 jours, casquette non portée, gratuit en point relais. La forme est garantie 2 ans.</p></details>
     <details><summary>Où livrez-vous ?<i>+</i></summary><p>En France métropolitaine. Point relais offert, domicile 4,90 €.</p></details>
   </div>
 </section>
-
-<section class="band"><img src="images/band-canal.jpg" alt="Casquette Low Key portée au bord du canal Saint-Martin" data-par><div class="c"><div class="eb reveal" style="color:var(--terra-l)">Elle te suit</div><h2 class="display reveal" style="margin-top:14px">De près,<br>on <em>la reconnaît.</em></h2></div><span class="ai">Photo générée par IA</span></section>
 
 <section class="final">
   <svg class="bgknot"><use href="#knot"/></svg>
@@ -459,7 +457,6 @@ footer .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
       <div></div>
       <div><h4>Le prochain drop, 24 h avant les autres</h4><form id="news"><input type="email" required placeholder="Ton e-mail" aria-label="E-mail"><button type="submit">OK</button></form><div class="ok" id="news-ok">Merci ! Site de démonstration : rien n'est enregistré.</div></div>
     </div>
-    <div class="big">Low Key</div>
     <div class="legal"><span>© 2026 Low Key · Paris</span><span>Projet étudiant KEDGE · AI-driven marketing 2026-27 · groupe n°2. Marque fictive : aucune commande ni aucun paiement n'est enregistré. Visuels et logo co-créés avec l'IA.</span></div>
   </div>
 </footer>
@@ -509,7 +506,7 @@ const knot = '<svg><use href="#knot"/></svg>';
 const m1 = ['Pas besoin de crier','Rien sur le devant','Coton bio','Vraie taille','Série numérotée','Zéro stock'];
 const m2 = ['Produite pour toi','Pas pour un stock','Drop 01','35 €','Fabriquée au Portugal'];
 const fill = (id, arr) => { const t = arr.map(w => '<span>' + w + ' ' + knot + '</span>').join(''); $(id).innerHTML = t + t + t + t; };
-fill('#m1', m1); fill('#m2', m2);
+fill('#m1', m1);
 
 /* visuals */
 media('svg-side', 'images/hero.jpg', $('#hero-cap'));
