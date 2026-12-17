@@ -300,6 +300,10 @@ footer .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 .final h2{font-size:clamp(46px,6.5vw,104px)}
 footer{padding:60px 0 30px}
 footer .legal{margin-top:40px}
+.minicalc{background:var(--ecru);border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:14px}
+.minicalc[hidden]{display:none}
+.minicalc input{font:inherit;width:80px;padding:6px 10px;border-radius:999px;border:2px solid var(--marine);text-align:center;margin:0 4px}
+.minicalc b{color:var(--terra)}
 </style>
 </head>
 <body>
@@ -325,7 +329,7 @@ footer .legal{margin-top:40px}
 <header id="hdr">
   <div class="c">
     <a href="#" class="brand"><svg class="knot"><use href="#knot"/></svg><span>Low Key</span></a>
-    <nav><a href="#shop">La casquette</a><a href="#taille">Ta taille</a></nav>
+    <nav><a href="#shop">La casquette</a><a href="#faq">Questions</a></nav>
     <a href="#shop" class="pill terra">Précommander<span class="cartn" id="cartn" hidden>0</span></a>
   </div>
 </header>
@@ -364,7 +368,8 @@ footer .legal{margin-top:40px}
       <div class="eb">Casquette Drop 01 · marine / terracotta</div>
       <h2 class="display">Une seule.<br>Bien faite.</h2>
       <p class="d">Sergé de coton bio, 6 pans, rien sur le devant. Dessous de visière terracotta, boucle en laiton en forme de nœud, numéro brodé à l'intérieur.</p>
-      <div class="lbl"><span>Ta taille</span><a href="#taille">Je ne la connais pas</a></div>
+      <div class="lbl"><span>Ta taille</span><a href="#" id="calc-toggle">Je ne la connais pas</a></div>
+      <div class="minicalc" id="minicalc" hidden><label for="cm">Ton tour de tête, mesuré 1 cm au-dessus des sourcils :</label> <input id="cm" type="number" step="0.5" min="45" max="70" placeholder="56"> cm <b id="cm-out"></b></div>
       <div class="sizes" data-sizes>
         <button class="sz" data-s="S"><b>S</b><small>54-55 cm</small></button>
         <button class="sz" data-s="M"><b>M</b><small>56-57 cm</small></button>
@@ -383,23 +388,6 @@ footer .legal{margin-top:40px}
   <div class="c">
     <div class="dcard reveal" style="background:var(--terra)"><div class="dimg" id="art1"></div><div class="dtx"><span class="n">01</span><h2 class="display">Le dessous <em>terracotta.</em></h2><p>Invisible de face. « LOW KEY » écrit fin sous la visière, il apparaît quand tu lèves la tête.</p></div></div>
     <div class="dcard reveal" style="background:var(--sapin)"><div class="dimg" id="art2"></div><div class="dtx"><span class="n">02</span><h2 class="display">La boucle <em>nœud.</em></h2><p>Notre seul logo, en laiton massif. On ne le voit que de dos, et de près.</p></div></div>
-  </div>
-</section>
-
-<section class="size" id="taille">
-  <div class="c">
-    <div class="head reveal">
-      <div class="eb" style="color:var(--terra)">Une vraie taille</div>
-      <h2 class="display" style="margin-top:16px">Fini la sangle qui dépasse.</h2>
-      <p>La plupart des casquettes sont en taille unique, pensée pour les grandes têtes. La nôtre existe en trois tailles, mesurées en centimètres. Elle tient à vélo, au vent, sans serrer.</p>
-    </div>
-    <div class="letters reveal">
-      <div class="letter" data-s="S"><b>S</b><span>54-55 cm</span></div>
-      <div class="letter" data-s="M"><b>M</b><span>56-57 cm</span></div>
-      <div class="letter" data-s="L"><b>L</b><span>58-59 cm</span></div>
-    </div>
-    <div class="calc reveal"><label for="cm">Ton tour de tête</label><input id="cm" type="number" step="0.5" min="45" max="70" placeholder="56"> cm <span class="out" id="cm-out"></span></div>
-    <small>Mètre ruban souple, 1 cm au-dessus des sourcils, sans serrer. Entre deux tailles, prends la plus grande.</small>
   </div>
 </section>
 
@@ -427,7 +415,6 @@ footer .legal{margin-top:40px}
   <div class="c">
     <details><summary>Pourquoi je dois attendre ?<i>+</i></summary><p>Parce qu'on ne fabrique que ce qui est commandé. L'attente, c'est le prix du zéro surplus. Tu peux annuler jusqu'à la fermeture du drop.</p></details>
     <details><summary>Que veut dire « série numérotée » ?<i>+</i></summary><p>Chaque casquette du Drop 01 porte son propre numéro, brodé à l'intérieur. La série n'est jamais rééditée à l'identique.</p></details>
-    <details><summary>J'ai un petit tour de tête.<i>+</i></summary><p>C'est pour ça qu'elle existe en S. La plupart des tailles uniques sont trop grandes en dessous de 56 cm.</p></details>
     <details><summary>D'autres couleurs ?<i>+</i></summary><p>Le Drop 01 existe en marine avec dessous terracotta. Le prochain drop aura un dessous vert sapin : il sera annoncé à son ouverture.</p></details>
     <details><summary>Et si elle ne me va pas ?<i>+</i></summary><p>Échange de taille gratuit et retour sous 30 jours, casquette non portée, gratuit en point relais. La forme est garantie 2 ans.</p></details>
     <details><summary>Où livrez-vous ?<i>+</i></summary><p>En France métropolitaine. Point relais offert, domicile 4,90 €.</p></details>
@@ -438,15 +425,9 @@ footer .legal{margin-top:40px}
   <svg class="bgknot"><use href="#knot"/></svg>
   <div class="c">
     <div class="eb">Drop 01 · trois semaines seulement</div>
-    <h2 class="display reveal" style="margin-top:20px">Il ne manque<br>que <em>ta taille.</em></h2>
+    <h2 class="display reveal" style="margin-top:20px">Pas besoin<br>de <em>crier.</em></h2>
     <p>35 € · coton bio · fabriquée au Portugal · livraison offerte en point relais</p>
-    <div class="sizes" data-sizes>
-      <button class="sz" data-s="S"><b>S</b><small>54-55 cm</small></button>
-      <button class="sz" data-s="M"><b>M</b><small>56-57 cm</small></button>
-      <button class="sz" data-s="L"><b>L</b><small>58-59 cm</small></button>
-    </div>
-    <div class="hint"></div>
-    <button class="pill paper" data-buy>Précommander ma casquette</button>
+    <a href="#shop" class="pill paper">Précommander ma casquette</a>
   </div>
 </section>
 
@@ -454,7 +435,7 @@ footer .legal{margin-top:40px}
   <div class="c">
     <div class="top">
       <div class="fb"><svg><use href="#knot"/></svg><span>Low Key</span><p style="color:#8f887b;margin-top:14px;max-width:280px">Une casquette. En précommande, en série numérotée, en vraie taille. Paris.</p></div>
-      <div><h4>Low Key</h4><ul><li><a href="#shop">La casquette</a></li><li><a href="#taille">Ta taille</a></li><li><a href="#faq">Questions</a></li></ul></div>
+      <div><h4>Low Key</h4><ul><li><a href="#shop">La casquette</a></li><li><a href="#faq">Questions</a></li></ul></div>
       <div></div>
       <div><h4>Le prochain drop, 24 h avant les autres</h4><form id="news"><input type="email" required placeholder="Ton e-mail" aria-label="E-mail"><button type="submit">OK</button></form><div class="ok" id="news-ok">Merci ! Site de démonstration : rien n'est enregistré.</div></div>
     </div>
@@ -551,10 +532,11 @@ let size = null, qty = 1, ship = 0;
 function setSize(s){
   size = s;
   $$('.sz').forEach(b => b.classList.toggle('on', b.dataset.s === s));
-  $$('.letter').forEach(b => b.classList.toggle('on', b.dataset.s === s));
+  
   $$('.hint').forEach(h => h.textContent = '');
 }
-$$('.sz,.letter').forEach(b => b.onclick = () => setSize(b.dataset.s));
+$$('.sz').forEach(b => b.onclick = () => setSize(b.dataset.s));
+$('#calc-toggle').onclick = e => { e.preventDefault(); const m = $('#minicalc'); m.hidden = !m.hidden; if (!m.hidden) $('#cm').focus(); };
 $('#cm').oninput = e => {
   const v = parseFloat(e.target.value); let s = null;
   if (v >= 54 && v < 56) s = 'S'; else if (v >= 56 && v < 58) s = 'M'; else if (v >= 58 && v < 60) s = 'L';
