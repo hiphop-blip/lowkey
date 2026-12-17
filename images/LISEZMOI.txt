@@ -1,2 +1,3 @@
-Optionnel : depuis Canva, exporte une photo de la casquette en JPG, nomme-la hero.jpg
-et dépose-la dans ce dossier. Elle remplacera automatiquement l'illustration en haut du site.
+Photos produit (optionnel) : dépose ici cap-1.jpg, cap-2.jpg, cap-3.jpg, cap-4.jpg
+(format carré). Chaque photo remplace automatiquement l'illustration correspondante :
+1 = profil, 2 = dessous de visière, 3 = dos avec la boucle, 4 = carte du colis.
