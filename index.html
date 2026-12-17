@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Key · Produite pour toi. Pas pour un stock.</title>
+<meta name="description" content="Low Key, casquettes parisiennes en précommande, en séries numérotées et en vraies tailles. 35 €.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2323324A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%239A5440' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{
+  --marine:#23324A; --ecru:#EDE6D6; --paper:#F5F2EA; --sapin:#1F3D2B; --terra:#9A5440;
+  --sable:#D8C8A8; --ink:#111111; --muted:#5D5646; --line:rgba(17,17,17,.14);
+  --serif:'Fraunces', Georgia, serif; --sans:'Inter', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sapin)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.4vw,56px);margin:10px 0 22px}
+h3{font-size:26px;margin-bottom:8px}
+p.lead{font-size:20px;color:var(--muted);max-width:620px}
+.wordmark{font-weight:200;letter-spacing:.38em;text-transform:uppercase}
+.btn{display:inline-block;background:var(--marine);color:var(--paper);text-decoration:none;font-weight:500;font-size:16px;padding:16px 30px;border:none;border-radius:2px;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--ink)}
+.btn.ghost{background:transparent;color:var(--marine);border:1px solid var(--marine)}
+.btn.ghost:hover{background:var(--marine);color:var(--paper)}
+section{padding:110px 0}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:10;background:rgba(245,242,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+nav .wordmark{font-size:18px;text-decoration:none;color:var(--marine)}
+nav ul{display:flex;gap:30px;list-style:none;font-size:15px}
+nav ul a{text-decoration:none;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+nav .btn{padding:10px 20px;font-size:14px}
+@media(max-width:820px){nav ul{display:none}}
+
+/* HERO */
+.hero{padding:70px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(48px,6.6vw,92px);color:var(--marine);margin:18px 0 24px}
+.hero .meta{display:flex;gap:22px;flex-wrap:wrap;margin:30px 0 36px;font-size:15px;color:var(--muted)}
+.hero .meta span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--terra);margin-right:9px;vertical-align:2px}
+.hero-art{background:var(--ecru);border-radius:4px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-art .tag{position:absolute;left:22px;bottom:18px;font-size:12px;color:var(--muted)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+
+/* MANIFESTO */
+.manifesto{background:var(--marine);color:var(--paper)}
+.manifesto .eyebrow{color:var(--sable)}
+.manifesto blockquote{font-family:var(--serif);font-size:clamp(28px,3.4vw,44px);line-height:1.25;max-width:900px;margin-top:18px}
+.manifesto blockquote em{color:#E3A58E;font-style:normal}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:50px}
+.step{border-top:1px solid var(--ink);padding-top:20px}
+.step .n{font-family:var(--serif);font-size:40px;color:var(--terra)}
+.step h3{font-size:22px;margin:6px 0}
+.step p{font-size:15px;color:var(--muted)}
+.manifesto .step{border-top-color:rgba(245,242,234,.35)}
+.manifesto .step p{color:#c9cdd6}
+.manifesto .step .n{color:#E3A58E}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* PRODUCT */
+.product{background:var(--ecru)}
+.product .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.specs{width:100%;border-collapse:collapse;margin-top:10px}
+.specs td{padding:14px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
+.specs td:first-child{width:38%;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sapin);padding-top:17px}
+.details{display:grid;gap:18px}
+.detail{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;background:var(--paper);padding:20px;border-radius:3px}
+.detail .sw{aspect-ratio:1;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.not{margin-top:26px;font-size:15px;color:var(--muted)}
+@media(max-width:900px){.product .wrap{grid-template-columns:1fr}}
+
+/* SIZE */
+.size .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.size-table{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.size-table div{border:1px solid var(--line);padding:22px 18px;text-align:center;background:#fff;transition:all .2s}
+.size-table div b{display:block;font-family:var(--serif);font-weight:400;font-size:38px;color:var(--marine)}
+.size-table div span{font-size:14px;color:var(--muted)}
+.size-table div.on{background:var(--marine);border-color:var(--marine)}
+.size-table div.on b,.size-table div.on span{color:var(--paper)}
+.calc{background:var(--ecru);padding:34px;border-radius:3px}
+.calc label{font-size:14px;font-weight:500;display:block;margin-bottom:10px}
+.calc .row{display:flex;gap:12px;align-items:center}
+.calc input{font:inherit;font-size:22px;width:140px;padding:12px 14px;border:1px solid var(--line);border-radius:2px;background:#fff}
+.calc .out{margin-top:20px;font-family:var(--serif);font-size:26px;color:var(--marine);min-height:36px}
+.calc ol{margin:22px 0 0 18px;font-size:15px;color:var(--muted)}
+@media(max-width:900px){.size .wrap{grid-template-columns:1fr}}
+
+/* PREORDER */
+.preorder{background:var(--sapin);color:var(--paper)}
+.preorder .eyebrow{color:var(--sable)}
+.preorder .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.preorder p.lead{color:#cfd6cf}
+.card{background:var(--paper);color:var(--ink);padding:36px;border-radius:3px}
+.card h3{color:var(--marine)}
+.opt{display:flex;gap:10px;margin:10px 0 22px;flex-wrap:wrap}
+.opt button{font:inherit;font-size:15px;padding:12px 20px;border:1px solid var(--line);background:#fff;cursor:pointer;border-radius:2px;min-width:64px}
+.opt button.on{background:var(--marine);color:var(--paper);border-color:var(--marine)}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sapin)}
+.total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px;margin:6px 0 22px;font-size:16px}
+.total b{font-family:var(--serif);font-weight:400;font-size:30px}
+.card .btn{width:100%;text-align:center}
+.card .fine{font-size:13px;color:var(--muted);margin-top:14px}
+.msg{display:none;margin-top:16px;padding:14px 16px;background:var(--ecru);font-size:15px;border-left:3px solid var(--terra)}
+.timeline{list-style:none;margin-top:30px}
+.timeline li{padding:14px 0 14px 28px;border-left:1px solid rgba(245,242,234,.35);position:relative;font-size:16px}
+.timeline li::before{content:"";position:absolute;left:-5px;top:21px;width:9px;height:9px;border-radius:50%;background:var(--sable)}
+@media(max-width:900px){.preorder .wrap{grid-template-columns:1fr}}
+
+/* VALUES */
+.values .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 34px;margin-top:40px}
+.values .grid div{border-top:1px solid var(--line);padding-top:18px}
+.values .grid p{font-size:15px;color:var(--muted)}
+@media(max-width:900px){.values .grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.values .grid{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{background:var(--ecru)}
+.faq .wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:60px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;list-style:none;font-family:var(--serif);font-size:21px;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--terra);font-family:var(--sans);font-weight:300;font-size:26px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--muted);font-size:16px;max-width:640px}
+@media(max-width:900px){.faq .wrap{grid-template-columns:1fr}}
+
+/* NEWSLETTER */
+.news{text-align:center}
+.news form{display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.news input{font:inherit;padding:15px 18px;width:min(380px,100%);border:1px solid var(--line);border-radius:2px;background:#fff}
+.news .msg{max-width:480px;margin:18px auto 0;text-align:left}
+
+/* FOOTER */
+footer{background:var(--ink);color:#b9b4a6;padding:60px 0 40px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer .wordmark{color:var(--paper);font-size:20px;margin-bottom:14px;display:block}
+footer h4{color:var(--paper);font-weight:500;font-size:14px;margin-bottom:10px}
+footer ul{list-style:none;display:grid;gap:6px}
+footer .legal{grid-column:1/-1;border-top:1px solid #2c2c2c;padding-top:22px;margin-top:10px;font-size:13px;color:#8a867a}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="wordmark">Low Key</a>
+    <ul>
+      <li><a href="#concept">Le concept</a></li>
+      <li><a href="#casquette">La casquette</a></li>
+      <li><a href="#taille">Ta taille</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+    <a href="#precommande" class="btn">Précommander</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Drop 01 · précommande ouverte</div>
+      <h1>Produite pour toi.<br>Pas pour un stock.</h1>
+      <p class="lead">Une casquette en coton bio, fabriquée seulement quand tu la commandes. En série numérotée, et en vraie taille.</p>
+      <div class="meta"><span>35 €</span><span>S · M · L</span><span>Série numérotée</span></div>
+      <a href="#precommande" class="btn">Précommander</a>&nbsp;&nbsp;
+      <a href="#concept" class="btn ghost">Comment ça marche</a>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 600 460" width="88%" aria-label="Casquette Low Key marine, dessous de visière terracotta, boucle nœud en laiton" role="img">
+        <ellipse cx="300" cy="392" rx="230" ry="18" fill="#111" opacity=".08"/>
+        <!-- visor underside -->
+        <path d="M150 300 C95 306 48 326 28 350 C110 360 205 344 262 316 Z" fill="#9A5440"/>
+        <!-- crown -->
+        <path d="M150 304 C142 180 225 96 330 92 C442 88 520 168 524 300 C470 318 230 322 150 304 Z" fill="#23324A"/>
+        <!-- panel seams -->
+        <path d="M330 92 C300 150 286 230 290 314" fill="none" stroke="#9A5440" stroke-width="2" stroke-dasharray="6 6" opacity=".9"/>
+        <path d="M330 92 C392 140 428 220 436 312" fill="none" stroke="#9A5440" stroke-width="2" stroke-dasharray="6 6" opacity=".9"/>
+        <path d="M330 92 C250 120 200 200 196 308" fill="none" stroke="#9A5440" stroke-width="2" stroke-dasharray="6 6" opacity=".6"/>
+        <!-- eyelets -->
+        <circle cx="262" cy="170" r="4" fill="#1a2538"/><circle cx="398" cy="168" r="4" fill="#1a2538"/>
+        <!-- button -->
+        <ellipse cx="330" cy="92" rx="16" ry="7" fill="#1a2538"/>
+        <!-- band -->
+        <path d="M150 304 C230 322 470 318 524 300 L524 312 C470 330 230 334 150 316 Z" fill="#1a2538"/>
+        <!-- visor top edge -->
+        <path d="M150 304 C95 308 50 326 28 350 C60 336 108 320 152 316 Z" fill="#23324A"/>
+        <path d="M28 350 C110 360 205 344 262 316" fill="none" stroke="#7d4334" stroke-width="2"/>
+        <text x="120" y="341" font-family="Inter, sans-serif" font-weight="200" font-size="11" letter-spacing="4" fill="#F5F2EA" transform="rotate(-9 120 341)">LOW KEY</text>
+        <!-- brass knot -->
+        <g transform="translate(500 296)">
+          <circle r="20" fill="none" stroke="#B08D57" stroke-width="6"/>
+          <circle r="8" fill="none" stroke="#C9A66B" stroke-width="4"/>
+          <path d="M-14 -14 L14 14 M14 -14 L-14 14" stroke="#8C6B3C" stroke-width="3"/>
+        </g>
+      </svg>
+      <img src="images/hero.jpg" alt="Casquette Low Key" onerror="this.remove()">
+      <span class="tag">Illustration · photos produit co-créées avec l'IA</span>
+    </div>
+  </div>
+</header>
+
+<section class="manifesto" id="concept">
+  <div class="wrap">
+    <div class="eyebrow">Le concept</div>
+    <blockquote>On ne fabrique que ce qui est commandé. <em>Zéro stock, zéro surplus.</em> Pas de logo sur le devant : ceux qui savent, savent.</blockquote>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Tu précommandes</h3><p>Le drop reste ouvert trois semaines. Tu choisis ta taille et tu paies à la commande.</p></div>
+      <div class="step"><div class="n">02</div><h3>Le drop ferme</h3><p>Le nombre de commandes par taille fixe la production. Chaque casquette reçoit son numéro.</p></div>
+      <div class="step"><div class="n">03</div><h3>On la fabrique</h3><p>Dans notre atelier partenaire au Portugal. Un e-mail te suit à chaque étape.</p></div>
+      <div class="step"><div class="n">04</div><h3>Tu la reçois</h3><p>Environ trois semaines après la fermeture. La série n'est jamais rééditée à l'identique.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="product" id="casquette">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">La casquette · Drop 01</div>
+      <h2>Rien sur le devant. Deux détails qu'on reconnaît.</h2>
+      <div class="details">
+        <div class="detail">
+          <div class="sw" style="background:#9A5440"><span class="wordmark" style="color:#F5F2EA;font-size:12px">Low Key</span></div>
+          <div><h3>La visière terracotta</h3><p style="color:var(--muted);font-size:15px">Le dessous de chaque visière est terracotta, avec « LOW KEY » écrit tout fin. Invisible de face, il apparaît quand on lève la tête.</p></div>
+        </div>
+        <div class="detail">
+          <div class="sw" style="background:#23324A"><svg viewBox="0 0 60 60" width="56"><circle cx="30" cy="30" r="16" fill="none" stroke="#B08D57" stroke-width="5"/><circle cx="30" cy="30" r="6" fill="none" stroke="#C9A66B" stroke-width="3"/><path d="M19 19 L41 41 M41 19 L19 41" stroke="#8C6B3C" stroke-width="2.5"/></svg></div>
+          <div><h3>La boucle nœud</h3><p style="color:var(--muted);font-size:15px">La fermeture arrière est une boucle en laiton en forme de nœud, notre logo. On ne la voit que de dos, et de près.</p></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <table class="specs">
+        <tr><td>Modèle</td><td>Casquette 6 pans, Drop 01</td></tr>
+        <tr><td>Coloris</td><td>Marine, dessous de visière terracotta</td></tr>
+        <tr><td>Matière</td><td>Sergé de coton bio, surpiqûre contrastée</td></tr>
+        <tr><td>Fermeture</td><td>Boucle en laiton massif, qui se patine avec le temps</td></tr>
+        <tr><td>Tailles</td><td>S (54-55 cm) · M (56-57 cm) · L (58-59 cm)</td></tr>
+        <tr><td>Numérotation</td><td>Numéro de série brodé à l'intérieur</td></tr>
+        <tr><td>Fabrication</td><td>Atelier partenaire au Portugal, après la commande</td></tr>
+        <tr><td>Garantie</td><td>Forme garantie 2 ans</td></tr>
+        <tr><td>Prix</td><td>35 €, le même pour tout le monde</td></tr>
+      </table>
+      <p class="not">Ce qu'elle n'a pas : pas de logo sur le devant, pas de taille unique réglable, pas de stock, pas de version enfant.</p>
+    </div>
+  </div>
+</section>
+
+<section class="size" id="taille">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Guide des tailles</div>
+      <h2>Une vraie taille, pas une sangle.</h2>
+      <p class="lead">La plupart des casquettes sont en taille unique réglable. La nôtre existe en trois tailles, mesurées en centimètres.</p>
+      <div class="size-table" id="sizes">
+        <div data-s="S"><b>S</b><span>54-55 cm</span></div>
+        <div data-s="M"><b>M</b><span>56-57 cm</span></div>
+        <div data-s="L"><b>L</b><span>58-59 cm</span></div>
+      </div>
+      <p style="font-size:15px;color:var(--muted)">Entre deux tailles, prends la plus grande. Échange de taille gratuit sous 30 jours.</p>
+    </div>
+    <div class="calc">
+      <label for="cm">Ton tour de tête, en centimètres</label>
+      <div class="row"><input id="cm" type="number" min="45" max="70" step="0.5" placeholder="56"><span style="color:var(--muted)">cm</span></div>
+      <div class="out" id="out"></div>
+      <ol>
+        <li>Prends un mètre ruban souple, ou une ficelle que tu mesures ensuite à plat.</li>
+        <li>Passe-le 1 cm au-dessus des sourcils et des oreilles.</li>
+        <li>Ne serre pas : le ruban reste à plat sans marquer.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="preorder" id="precommande">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Précommande · Drop 01</div>
+      <h2>Trois semaines, pas une de plus.</h2>
+      <p class="lead">Ta casquette est fabriquée pour toi après la fermeture du drop. Tu peux annuler jusqu'à cette date, avec un remboursement intégral.</p>
+      <ul class="timeline">
+        <li>Aujourd'hui · tu précommandes ta taille</li>
+        <li>Fin du drop · ta casquette reçoit son numéro</li>
+        <li>Environ 3 semaines après · elle arrive chez toi</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Casquette Low Key · Drop 01</h3>
+      <p style="color:var(--muted);font-size:15px;margin-bottom:20px">Marine, dessous terracotta, boucle nœud en laiton</p>
+      <div class="lbl">Taille</div>
+      <div class="opt" id="opt-size"><button data-v="S">S</button><button data-v="M" class="on">M</button><button data-v="L">L</button></div>
+      <div class="lbl">Livraison</div>
+      <div class="opt" id="opt-ship"><button data-v="0" class="on">Point relais · offerte</button><button data-v="4.9">Domicile · 4,90 €</button></div>
+      <div class="total"><span>Total</span><b id="total">35,00 €</b></div>
+      <button class="btn" id="order">Précommander</button>
+      <div class="msg" id="order-msg"></div>
+      <p class="fine">Paiement par carte en une fois · France métropolitaine · retour et échange sous 30 jours.</p>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="wrap">
+    <div class="eyebrow">Nos engagements</div>
+    <h2>On dit ce qu'on fait. Et où.</h2>
+    <div class="grid">
+      <div><h3>Zéro surplus</h3><p>On produit le nombre de casquettes commandées, plus 5 % par taille gardés pour les échanges. Rien d'autre.</p></div>
+      <div><h3>Coton bio</h3><p>Sergé de coton bio certifié GOTS, bandeau intérieur en coton, boucle en laiton massif.</p></div>
+      <div><h3>Fabriqué au Portugal</h3><p>Dans un atelier partenaire, lancé seulement à la fermeture du drop.</p></div>
+      <div><h3>Sans plastique</h3><p>Pochette en coton recyclé, carton kraft recyclé, une carte avec ton numéro dans le colis.</p></div>
+      <div><h3>Un seul prix</h3><p>Pas de soldes, pas de Black Friday, pas de code promo. 35 € pour tout le monde, du premier au dernier jour.</p></div>
+      <div><h3>Pas de grands mots</h3><p>On ne se dit pas « éco-responsable ». On préfère te dire comment, où et quand ta casquette est faite.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Questions</div>
+      <h2>Ce qu'on nous demande.</h2>
+      <p style="color:var(--muted)">Une autre question ? Écris-nous, on répond sous 48 h ouvrées.</p>
+    </div>
+    <div>
+      <details><summary>Pourquoi il n'y a pas de logo sur le devant ?</summary><p>Parce que la marque se reconnaît à deux détails : la visière terracotta par-dessous et la boucle nœud à l'arrière. Pas besoin de crier.</p></details>
+      <details><summary>Pourquoi attendre trois semaines ?</summary><p>Parce qu'on ne fabrique que ce qui est commandé : zéro invendu, zéro surplus. Tu peux annuler jusqu'à la fermeture du drop.</p></details>
+      <details><summary>Que veut dire « série numérotée » ?</summary><p>Chaque casquette d'un drop porte son propre numéro, brodé à l'intérieur. La série n'est jamais rééditée à l'identique.</p></details>
+      <details><summary>Et si la taille ne va pas ?</summary><p>L'échange de taille est gratuit sous 30 jours, casquette non portée. On garde une petite réserve dans chaque taille pour ça.</p></details>
+      <details><summary>Je peux la retourner ?</summary><p>Oui, sous 30 jours, non portée. Le retour est gratuit en point relais et la casquette est remboursée sous 14 jours.</p></details>
+      <details><summary>Comment l'entretenir ?</summary><p>Brosse à sec, lavage à la main à l'eau froide pour une tache, jamais en machine. Sèche-la posée sur un bol pour garder sa forme.</p></details>
+      <details><summary>J'ai raté le drop, je fais comment ?</summary><p>Inscris-toi à la newsletter : les abonnés peuvent précommander 24 h avant tout le monde au prochain drop.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="news">
+  <div class="wrap">
+    <div class="eyebrow">Newsletter</div>
+    <h2>Le prochain drop, 24 h avant les autres.</h2>
+    <p class="lead" style="margin:0 auto">Un e-mail par drop. Pas plus.</p>
+    <form id="news"><input type="email" required placeholder="ton@email.fr" aria-label="Adresse e-mail"><button class="btn" type="submit">S'inscrire</button></form>
+    <div class="msg" id="news-msg"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span class="wordmark">Low Key</span>
+      <p>Casquettes en précommande, en séries numérotées et en vraies tailles. Paris.</p>
+    </div>
+    <div>
+      <h4>Aide</h4>
+      <ul><li><a href="#taille">Guide des tailles</a></li><li><a href="#faq">Retours et échanges</a></li><li><a href="#faq">Livraison</a></li></ul>
+    </div>
+    <div>
+      <h4>Suivre</h4>
+      <ul><li>Instagram</li><li>Newsletter</li></ul>
+    </div>
+    <p class="legal">Site réalisé dans le cadre d'un projet étudiant (KEDGE · AI-driven marketing 2026-27 · groupe n°2). Low Key est une marque fictive : aucune commande n'est enregistrée et aucun paiement n'est demandé. Visuels et logo co-créés avec l'IA, puis choisis et retouchés par l'équipe.</p>
+  </div>
+</footer>
+
+<script>
+const fmt = n => n.toFixed(2).replace('.', ',') + ' €';
+let ship = 0, size = 'M';
+function pick(groupId, cb){
+  document.querySelectorAll('#'+groupId+' button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#'+groupId+' button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); cb(b.dataset.v);
+  }));
+}
+pick('opt-size', v => { size = v; });
+pick('opt-ship', v => { ship = parseFloat(v); document.getElementById('total').textContent = fmt(35 + ship); });
+document.getElementById('order').addEventListener('click', () => {
+  const m = document.getElementById('order-msg');
+  m.style.display = 'block';
+  m.innerHTML = 'Taille <b>' + size + '</b>, total <b>' + fmt(35 + ship) + '</b>. Ceci est un site de démonstration (projet étudiant) : aucune commande n\'a été passée.';
+});
+
+const cm = document.getElementById('cm'), out = document.getElementById('out');
+cm.addEventListener('input', () => {
+  const v = parseFloat(cm.value);
+  document.querySelectorAll('#sizes div').forEach(d => d.classList.remove('on'));
+  if (isNaN(v)) { out.textContent = ''; return; }
+  let s = null;
+  if (v >= 54 && v <= 55.99) s = 'S'; else if (v >= 56 && v <= 57.99) s = 'M'; else if (v >= 58 && v <= 59.99) s = 'L';
+  if (s) {
+    out.textContent = 'Ta taille : ' + s;
+    document.querySelector('#sizes div[data-s="' + s + '"]').classList.add('on');
+  } else {
+    out.textContent = v < 54 ? 'Pas encore de taille pour toi (moins de 54 cm).' : 'Pas encore de taille pour toi (plus de 59 cm).';
+  }
+});
+
+document.getElementById('news').addEventListener('submit', e => {
+  e.preventDefault();
+  const m = document.getElementById('news-msg');
+  m.style.display = 'block';
+  m.textContent = "Merci ! Site de démonstration : ton adresse n'est pas enregistrée.";
+});
+</script>
+</body>
+</html>

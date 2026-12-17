@@ -1,0 +1,2 @@
+Optionnel : depuis Canva, exporte une photo de la casquette en JPG, nomme-la hero.jpg
+et dépose-la dans ce dossier. Elle remplacera automatiquement l'illustration en haut du site.
