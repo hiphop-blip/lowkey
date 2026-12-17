@@ -316,6 +316,13 @@ header.s .brand .lg-dark{display:block}
 .card img.k{position:absolute;inset:auto;right:-12px;top:-12px;width:92px;height:92px;object-fit:contain;opacity:.55;z-index:1}
 .card.photo img.k{display:none}
 footer .fb img{width:110px;margin-bottom:16px}
+.msz-l{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:18px 0 8px}
+.msz{display:flex;gap:8px}
+.msz button{flex:1;height:58px;border-radius:16px;border:2px solid var(--marine);color:var(--marine);display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff}
+.msz button b{font-family:var(--serif);font-weight:900;font-size:22px;line-height:1}
+.msz button small{font-size:11px;opacity:.75}
+.msz button.on{background:var(--marine);color:var(--paper)}
+#confirm:disabled{opacity:.45;cursor:not-allowed;transform:none}
 </style>
 </head>
 <body>
@@ -342,7 +349,7 @@ footer .fb img{width:110px;margin-bottom:16px}
   <div class="c">
     <a href="#" class="brand"><img class="lg lg-light" src="images/logo-ecru.png" alt=""><img class="lg lg-dark" src="images/logo-marine.png" alt=""><span>Low Key</span></a>
     <nav><a href="#shop">La casquette</a><a href="#faq">Questions</a></nav>
-    <a href="#shop" class="pill terra">Précommander<span class="cartn" id="cartn" hidden>0</span></a>
+    <button class="pill terra" data-open>Précommander<span class="cartn" id="cartn" hidden>0</span></button>
   </div>
 </header>
 
@@ -353,7 +360,7 @@ footer .fb img{width:110px;margin-bottom:16px}
       <div class="eb" style="color:var(--terra-l)">Drop 01 · précommande ouverte</div>
       <h1 class="display" style="margin-top:18px">Pas<br>besoin<br>de <span class="t">crier.</span></h1>
       <p><b style="color:#fff">Produite pour toi. Pas pour un stock.</b><br>Une seule casquette. Coton bio, rien sur le devant, trois vraies tailles. Fabriquée quand tu la commandes, et numérotée.</p>
-      <a href="#shop" class="pill paper">Choisir ma taille →</a>
+      <button class="pill paper" data-open>Précommander · 35 €</button>
     </div>
     <div class="capwrap reveal">
       <div class="blob"></div>
@@ -439,7 +446,7 @@ footer .fb img{width:110px;margin-bottom:16px}
     <div class="eb">Drop 01 · trois semaines seulement</div>
     <h2 class="display reveal" style="margin-top:20px">Pas besoin<br>de <em>crier.</em></h2>
     <p>35 € · coton bio · fabriquée au Portugal · livraison offerte en point relais</p>
-    <a href="#shop" class="pill paper">Précommander ma casquette</a>
+    <button class="pill paper" data-open>Précommander ma casquette</button>
   </div>
 </section>
 
@@ -465,6 +472,7 @@ footer .fb img{width:110px;margin-bottom:16px}
       <div><b>Casquette Drop 01</b><small id="m-size"></small><div class="qty"><button id="qm" aria-label="Moins">−</button><span id="qv">1</span><button id="qp" aria-label="Plus">+</button></div></div>
       <b id="m-line">35,00 €</b>
     </div>
+    <div class="msz-l">Ta taille</div><div class="msz" id="msz"><button data-s="S"><b>S</b><small>54-55 cm</small></button><button data-s="M"><b>M</b><small>56-57 cm</small></button><button data-s="L"><b>L</b><small>58-59 cm</small></button></div>
     <div class="ship">
       <label><span><input type="radio" name="ship" value="0" checked>Point relais</span><span>Offert</span></label>
       <label><span><input type="radio" name="ship" value="4.9">Domicile (Colissimo)</span><span>4,90 €</span></label>
@@ -559,16 +567,16 @@ $('#cm').oninput = e => {
 /* order modal */
 function totals(){
   const sub = 35 * qty;
-  $('#qv').textContent = qty; $('#m-size').textContent = 'Marine / Vert sapin · Taille ' + size;
+  $('#qv').textContent = qty; $('#m-size').textContent = 'Marine / Vert sapin' + (size ? ' · Taille ' + size : ' · choisis ta taille');
+  $$('#msz button').forEach(b => b.classList.toggle('on', b.dataset.s === size));
+  $('#confirm').disabled = !size;
   $('#m-line').textContent = euro(sub); $('#m-sub').textContent = euro(sub);
   $('#m-ship').textContent = ship ? euro(ship) : 'Offerte'; $('#m-tot').textContent = euro(sub + ship);
 }
 const openM = () => { $('#step1').style.display = ''; $('#step2').style.display = 'none'; totals(); $('#ov').classList.add('on'); $('#modal').classList.add('on'); };
 const closeM = () => { $('#ov').classList.remove('on'); $('#modal').classList.remove('on'); };
-$$('[data-buy]').forEach(b => b.onclick = () => {
-  if (!size){ const h = b.parentElement.querySelector('.hint'); if (h) h.textContent = 'Choisis d\'abord ta taille.'; return; }
-  qty = 1; openM();
-});
+$$('[data-buy],[data-open]').forEach(b => b.onclick = e => { e.preventDefault(); qty = 1; openM(); });
+$$('#msz button').forEach(b => b.onclick = () => { setSize(b.dataset.s); totals(); });
 $('#qm').onclick = () => { qty = Math.max(1, qty-1); totals(); };
 $('#qp').onclick = () => { qty = Math.min(5, qty+1); totals(); };
 $$('input[name=ship]').forEach(r => r.onchange = () => { ship = parseFloat(r.value); totals(); });
