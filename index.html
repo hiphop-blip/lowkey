@@ -286,7 +286,7 @@ footer .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 <header id="hdr">
   <div class="c">
     <a href="#" class="brand"><svg class="knot"><use href="#knot"/></svg><span>Low Key</span></a>
-    <nav><a href="#shop">La casquette</a><a href="#details">Les détails</a><a href="#taille">Ta taille</a><a href="#attente">La précommande</a><a href="#faq">Questions</a></nav>
+    <nav><a href="#shop">La casquette</a><a href="#taille">Ta taille</a></nav>
     <a href="#shop" class="pill terra">Précommander<span class="cartn" id="cartn" hidden>0</span></a>
   </div>
 </header>
@@ -340,7 +340,7 @@ footer .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 
 <div class="marq alt"><div class="track" id="m2"></div></div>
 
-<section class="band"><img src="images/band-toits.jpg" alt="Deux casquettes Low Key sur un rebord de fenêtre face aux toits de Paris" data-par><div class="c"><div class="eb reveal" style="color:var(--terra-l)">Ceux qui savent, savent</div><h2 class="display reveal" style="margin-top:14px">Rien sur<br>le <em>devant.</em></h2></div><span class="ai">Photo générée par IA</span></section>
+<section class="band"><img src="images/band-toits.jpg" alt="Deux casquettes Low Key sur un rebord de fenêtre face aux toits de Paris" data-par><div class="c"><div class="eb reveal" style="color:var(--terra-l)">Rien sur le devant</div><h2 class="display reveal" style="margin-top:14px">Pas besoin<br>de <em>crier.</em></h2></div><span class="ai">Photo générée par IA</span></section>
 
 <section class="detail d1" id="details">
   <div class="num">01</div>
@@ -419,18 +419,6 @@ footer .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
   </div>
 </section>
 
-<section class="prom">
-  <div class="c">
-    <h2 class="display reveal">Si ça ne va pas,<br>on arrange.</h2>
-    <div class="pgrid reveal">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><h3>Échange gratuit</h3><p>Sous 30 jours, casquette non portée. Une réserve est gardée dans chaque taille.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><h3>Retour 30 jours</h3><p>Gratuit en point relais. Remboursement sous 14 jours après réception.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Forme garantie 2 ans</h3><p>Si elle se déforme, on la remplace.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg><h3>Annulable</h3><p>Jusqu'à la fermeture du drop, remboursement intégral.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="faq" id="faq">
   <div class="c">
     <details><summary>Pourquoi je dois attendre ?<i>+</i></summary><p>Parce qu'on ne fabrique que ce qui est commandé. L'attente, c'est le prix du zéro surplus. Tu peux annuler jusqu'à la fermeture du drop.</p></details>
@@ -465,8 +453,8 @@ footer .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
   <div class="c">
     <div class="top">
       <div class="fb"><svg><use href="#knot"/></svg><span>Low Key</span><p style="color:#8f887b;margin-top:14px;max-width:280px">Une casquette. En précommande, en série numérotée, en vraie taille. Paris.</p></div>
-      <div><h4>La casquette</h4><ul><li><a href="#shop">Drop 01</a></li><li><a href="#details">Les détails</a></li><li><a href="#taille">Guide des tailles</a></li></ul></div>
-      <div><h4>Aide</h4><ul><li><a href="#attente">Précommande</a></li><li><a href="#faq">Livraison et retours</a></li><li><a href="#faq">Questions</a></li></ul></div>
+      <div><h4>Low Key</h4><ul><li><a href="#shop">La casquette</a></li><li><a href="#taille">Ta taille</a></li><li><a href="#faq">Questions</a></li></ul></div>
+      <div></div>
       <div><h4>Le prochain drop, 24 h avant les autres</h4><form id="news"><input type="email" required placeholder="Ton e-mail" aria-label="E-mail"><button type="submit">OK</button></form><div class="ok" id="news-ok">Merci ! Site de démonstration : rien n'est enregistré.</div></div>
     </div>
     <div class="big">Low Key</div>
@@ -516,7 +504,7 @@ function media(svgId, file, target){
 }
 /* marquees */
 const knot = '<svg><use href="#knot"/></svg>';
-const m1 = ['Rien sur le devant','Coton bio','Vraie taille','Série numérotée','Zéro stock'];
+const m1 = ['Pas besoin de crier','Rien sur le devant','Coton bio','Vraie taille','Série numérotée','Zéro stock'];
 const m2 = ['Produite pour toi','Pas pour un stock','Drop 01','35 €','Fabriquée au Portugal'];
 const fill = (id, arr) => { const t = arr.map(w => '<span>' + w + ' ' + knot + '</span>').join(''); $(id).innerHTML = t + t + t + t; };
 fill('#m1', m1); fill('#m2', m2);
