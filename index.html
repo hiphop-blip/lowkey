@@ -204,6 +204,25 @@ header .pill{height:44px;padding:0 20px;font-size:13px}
 .final .hint{color:var(--paper)}
 .final .pill{min-width:320px;justify-content:center;height:64px}
 
+/* photo bands */
+.band{position:relative;height:78vh;min-height:460px;overflow:hidden;display:flex;align-items:flex-end;color:#fff}
+.band img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(10,14,22,.62))}
+.band .c{position:relative;z-index:1;width:100%;padding-bottom:70px}
+.band h2{font-size:clamp(54px,8.5vw,140px)}
+.band h2 em{font-style:italic;color:var(--terra-l)}
+.band .ai{position:absolute;right:20px;bottom:14px;font-size:11px;opacity:.7;z-index:1}
+/* drop 02 teaser */
+.teaser{padding:140px 0;background:var(--sapin);color:var(--paper)}
+.teaser .c{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.teaser .ph{border-radius:32px;overflow:hidden;position:relative;transform:rotate(-2deg)}
+.teaser .ph img{width:100%}
+.teaser .soon{position:absolute;top:22px;right:22px;width:120px;height:120px;border-radius:50%;background:var(--terra);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--serif);font-weight:900;font-size:20px;line-height:1;transform:rotate(12deg)}
+.teaser h2{font-size:clamp(52px,7vw,112px)}
+.teaser h2 em{font-style:italic;color:var(--terra-l)}
+.teaser p{font-size:19px;max-width:460px;margin:24px 0 32px;color:#cfd8d0}
+@media(max-width:900px){.teaser .c{grid-template-columns:1fr}}
+
 /* footer */
 footer{background:var(--ink);color:#bdb6a8;padding:100px 0 40px}
 footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:40px}
@@ -321,6 +340,8 @@ footer .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 
 <div class="marq alt"><div class="track" id="m2"></div></div>
 
+<section class="band"><img src="images/band-toits.jpg" alt="Deux casquettes Low Key sur un rebord de fenêtre face aux toits de Paris" data-par><div class="c"><div class="eb reveal" style="color:var(--terra-l)">Ceux qui savent, savent</div><h2 class="display reveal" style="margin-top:14px">Rien sur<br>le <em>devant.</em></h2></div><span class="ai">Photo générée par IA</span></section>
+
 <section class="detail d1" id="details">
   <div class="num">01</div>
   <div class="c">
@@ -386,6 +407,18 @@ footer .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
   </div>
 </section>
 
+<section class="teaser">
+  <div class="c">
+    <div class="ph reveal"><img src="images/drop02.jpg" alt="Deux casquettes Low Key retournées, dessous terracotta et dessous vert sapin"><div class="soon">Drop<br>02</div></div>
+    <div class="reveal">
+      <div class="eb" style="color:var(--terra-l)">Déjà en préparation</div>
+      <h2 class="display" style="margin-top:16px">Le prochain<br>sera <em>vert sapin.</em></h2>
+      <p>Même casquette, nouveau dessous de visière. Il ouvrira après la fermeture du Drop 01. Les abonnés à la newsletter le précommandent 24 h avant tout le monde.</p>
+      <a href="#news" class="pill paper">Être prévenu·e</a>
+    </div>
+  </div>
+</section>
+
 <section class="prom">
   <div class="c">
     <h2 class="display reveal">Si ça ne va pas,<br>on arrange.</h2>
@@ -403,11 +436,14 @@ footer .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
     <details><summary>Pourquoi je dois attendre ?<i>+</i></summary><p>Parce qu'on ne fabrique que ce qui est commandé. L'attente, c'est le prix du zéro surplus. Tu peux annuler jusqu'à la fermeture du drop.</p></details>
     <details><summary>Que veut dire « série numérotée » ?<i>+</i></summary><p>Chaque casquette du Drop 01 porte son propre numéro, brodé à l'intérieur. La série n'est jamais rééditée à l'identique.</p></details>
     <details><summary>J'ai un petit tour de tête.<i>+</i></summary><p>C'est pour ça qu'elle existe en S. La plupart des tailles uniques sont trop grandes en dessous de 56 cm.</p></details>
+    <details><summary>D'autres couleurs ?<i>+</i></summary><p>Le Drop 01 existe en marine avec dessous terracotta. Le prochain drop aura un dessous vert sapin : il sera annoncé à son ouverture.</p></details>
     <details><summary>Et pour les enfants ?<i>+</i></summary><p>Pas de version enfant pour le Drop 01. Le S convient à partir de 54 cm de tour de tête.</p></details>
     <details><summary>Comment l'entretenir ?<i>+</i></summary><p>Brosse à sec. Une tache : à la main, à l'eau froide, avec un savon doux. Jamais en machine. Sèche-la posée sur un bol.</p></details>
     <details><summary>Où livrez-vous ?<i>+</i></summary><p>En France métropolitaine. Point relais offert, domicile 4,90 €.</p></details>
   </div>
 </section>
+
+<section class="band"><img src="images/band-canal.jpg" alt="Casquette Low Key portée au bord du canal Saint-Martin" data-par><div class="c"><div class="eb reveal" style="color:var(--terra-l)">Elle te suit</div><h2 class="display reveal" style="margin-top:14px">De près,<br>on <em>la reconnaît.</em></h2></div><span class="ai">Photo générée par IA</span></section>
 
 <section class="final">
   <svg class="bgknot"><use href="#knot"/></svg>
@@ -486,21 +522,21 @@ const fill = (id, arr) => { const t = arr.map(w => '<span>' + w + ' ' + knot + '
 fill('#m1', m1); fill('#m2', m2);
 
 /* visuals */
-media('svg-side', 'images/cap-1.jpg', $('#hero-cap'));
-const VIEWS = [['svg-side','images/cap-1.jpg'],['svg-visor','images/cap-2.jpg'],['svg-back','images/cap-3.jpg']];
+media('svg-side', 'images/hero.jpg', $('#hero-cap'));
+const VIEWS = [['svg-side','images/cap-1.jpg'],['svg-back','images/cap-3.jpg'],['svg-visor','images/cap-2.jpg'],['svg-back','images/cap-4.jpg']];
 function g(i){ media(...VIEWS[i], $('#gmain')); $$('#gthumbs button').forEach((b,k) => b.classList.toggle('on', k===i)); }
 VIEWS.forEach((v,i) => { const b = document.createElement('button'); b.setAttribute('aria-label','Vue '+(i+1)); media(...v, b); b.onclick = () => g(i); $('#gthumbs').appendChild(b); });
 g(0);
-media('svg-visor', 'images/cap-2.jpg', $('#art1'));
-media('svg-back', 'images/cap-3.jpg', $('#art2'));
-media('svg-side', null, $('#mini'));
+media('svg-visor', 'images/detail-visiere.jpg', $('#art1'));
+media('svg-back', 'images/detail-boucle.jpg', $('#art2'));
+media('svg-side', 'images/cap-1.jpg', $('#mini'));
 
 /* moment cards (photos optional: images/moment-1.jpg ...) */
 const MOMENTS = [
-  ['Samedi matin','Au marché, le panier sur le porte-bagages.','#9A5440'],
-  ['En semaine','À vélo, entre l\'atelier et le rendez-vous.','#EDE6D6'],
-  ['En fin de journée','Au bord du canal, quand le soleil reste bas.','#1F3D2B'],
-  ['En juillet','Sur la plage avec les enfants. Et l\'été suivant.','#B08D57']
+  ['Le matin','Dans les rues pavées, en allant au marché.','#9A5440'],
+  ['L\'après-midi','Un café au bord du canal, le colis pas encore ouvert.','#EDE6D6'],
+  ['Le soir','Quai de Valmy, quand le soleil reste bas.','#1F3D2B'],
+  ['Le dimanche','Posée sur le rebord, face aux toits.','#B08D57']
 ];
 MOMENTS.forEach((m,i) => {
   const c = document.createElement('div'); c.className = 'card reveal'; c.style.background = m[2];
@@ -519,6 +555,7 @@ const hcap = $('#hero-cap');
 window.addEventListener('scroll', () => {
   $('#hdr').classList.toggle('s', scrollY > 40);
   hcap.style.translate = '0 ' + (scrollY * .18) + 'px';
+  document.querySelectorAll('[data-par]').forEach(im => { const r = im.parentElement.getBoundingClientRect(); im.style.transform = 'translateY(' + (r.top * -.12) + 'px)'; });
 }, {passive:true});
 
 /* sizes, synced */

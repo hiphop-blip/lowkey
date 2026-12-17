@@ -1,5 +1,1 @@
-Photos (optionnel). Dépose-les ici avec ces noms exacts, elles remplacent automatiquement les illustrations :
-- cap-1.jpg  casquette de profil (haut de page + galerie), format carré
-- cap-2.jpg  dessous de visière terracotta, carré
-- cap-3.jpg  dos avec la boucle nœud, carré
-- moment-1.jpg à moment-4.jpg  photos d'ambiance (marché, vélo, canal, plage), format vertical 3:4
+Photos du site (générées par IA, recadrées). Pour en changer une, remplace le fichier en gardant le même nom.
