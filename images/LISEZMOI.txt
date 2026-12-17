@@ -1,3 +1,5 @@
-Photos produit (optionnel) : dépose ici cap-1.jpg, cap-2.jpg, cap-3.jpg, cap-4.jpg
-(format carré). Chaque photo remplace automatiquement l'illustration correspondante :
-1 = profil, 2 = dessous de visière, 3 = dos avec la boucle, (la photo 4 n est plus utilisée).
+Photos (optionnel). Dépose-les ici avec ces noms exacts, elles remplacent automatiquement les illustrations :
+- cap-1.jpg  casquette de profil (haut de page + galerie), format carré
+- cap-2.jpg  dessous de visière terracotta, carré
+- cap-3.jpg  dos avec la boucle nœud, carré
+- moment-1.jpg à moment-4.jpg  photos d'ambiance (marché, vélo, canal, plage), format vertical 3:4
