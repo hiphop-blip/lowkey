@@ -323,6 +323,35 @@ footer .fb img{width:110px;margin-bottom:16px}
 .msz button small{font-size:11px;opacity:.75}
 .msz button.on{background:var(--marine);color:var(--paper)}
 #confirm:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* chatbot FAQ */
+.lkc-btn{position:fixed;right:24px;bottom:24px;z-index:50;height:58px;padding:0 22px 0 18px;border-radius:999px;background:var(--marine);color:var(--paper);display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 10px 30px rgba(20,20,20,.25);transition:transform .2s,background .2s}
+.lkc-btn:hover{transform:translateY(-2px) rotate(-1deg);background:var(--sapin)}
+.lkc-btn svg{width:24px;height:24px}
+.lkc-btn.hide{opacity:0;pointer-events:none}
+.lkc{position:fixed;right:24px;bottom:24px;z-index:55;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 48px));background:var(--paper);border-radius:24px;box-shadow:0 20px 60px rgba(20,20,20,.3);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(20px) scale(.97);pointer-events:none;transition:opacity .25s,transform .25s}
+.lkc.on{opacity:1;transform:none;pointer-events:auto}
+.lkc-h{background:var(--marine);color:var(--paper);padding:18px 20px;display:flex;align-items:center;gap:12px}
+.lkc-h img{width:36px;height:36px;object-fit:contain}
+.lkc-h div{flex:1}
+.lkc-h b{display:block;font-family:var(--serif);font-weight:900;font-size:20px;text-transform:uppercase;line-height:1}
+.lkc-h small{font-size:12px;color:#c9cdd6}
+.lkc-h button{color:var(--paper);font-size:28px;line-height:1;width:36px;height:36px}
+.lkc-m{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.lkc-m p{max-width:85%;padding:11px 15px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-line}
+.lkc-m .bot{background:#fff;color:var(--ink);border-bottom-left-radius:6px;align-self:flex-start;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.lkc-m .me{background:var(--sapin);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.lkc-m .bot a{color:var(--sapin);text-decoration:underline}
+.lkc-m .dots{color:#8f887b;letter-spacing:.2em}
+.lkc-q{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.lkc-q button{border:1.5px solid var(--marine);color:var(--marine);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:500;transition:background .2s,color .2s}
+.lkc-q button:hover{background:var(--marine);color:var(--paper)}
+.lkc-f{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(35,50,74,.15);background:var(--paper)}
+.lkc-f input{flex:1;min-width:0;height:46px;border:1.5px solid rgba(35,50,74,.3);border-radius:999px;padding:0 18px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.lkc-f input:focus{outline:none;border-color:var(--marine)}
+.lkc-f button{height:46px;padding:0 18px;border-radius:999px;background:var(--terra);color:#fff;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.lkc-note{font-size:11px;color:#8f887b;text-align:center;padding:0 12px 10px}
+@media(max-width:600px){.lkc-btn{right:16px;bottom:16px;height:52px}.lkc-btn span{display:none}.lkc-btn{padding:0 14px}.lkc{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0}}
 </style>
 </head>
 <body>
@@ -585,5 +614,108 @@ $('#close').onclick = closeM; $('#close2').onclick = closeM; $('#ov').onclick = 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); });
 $('#news').onsubmit = e => { e.preventDefault(); $('#news-ok').style.display = 'block'; };
 </script>
+
+<!-- chatbot FAQ : répond uniquement à partir des infos du site, sans serveur ni IA externe -->
+<button class="lkc-btn" id="lkc-btn" aria-label="Poser une question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Une question ?</span></button>
+<div class="lkc" id="lkc" role="dialog" aria-label="Questions sur Low Key">
+  <div class="lkc-h"><img src="images/logo-ecru.png" alt=""><div><b>Une question ?</b><small>Réponses automatiques, tout de suite</small></div><button id="lkc-x" aria-label="Fermer">×</button></div>
+  <div class="lkc-m" id="lkc-m" aria-live="polite"></div>
+  <div class="lkc-q" id="lkc-q"></div>
+  <form class="lkc-f" id="lkc-f"><input id="lkc-i" type="text" placeholder="Écris ta question…" aria-label="Ta question" autocomplete="off"><button type="submit">Envoyer</button></form>
+  <div class="lkc-note">Assistant automatique · site de démonstration</div>
+</div>
+
+<script>
+(() => {
+  /* Adresse de contact du support. Laisse vide tant qu'il n'y en a pas. */
+  const CONTACT = '';
+
+  /* Chaque réponse : mots-clés (sans accents, en minuscules) + texte. */
+  const QA = [
+    {id:'delai', k:['delai','quand','recevoir','recu','reception','combien de temps','semaines','expedi','arrive','date'], a:"Le drop reste ouvert trois semaines. Une fois fermé, on fabrique ta casquette au Portugal, et tu la reçois environ trois semaines après la fermeture du drop. Tu reçois un e-mail à chaque étape."},
+    {id:'frais', k:['livraison','frais','port','domicile','colissimo','point relais','relais','gratuit'], a:"Livraison offerte en point relais. À domicile avec Colissimo : 4,90 €."},
+    {id:'prix', k:['prix','combien','coute','cout','tarif','euro','€','cher'], a:"La casquette Drop 01 coûte 35 €, prix unique, quelle que soit la taille. La livraison est offerte en point relais, ou 4,90 € à domicile (Colissimo)."},
+    {id:'zone', k:['ou livrez','livrez','pays','belgique','suisse','canada','international','etranger','europe','dom','tom','corse','outre'], a:"Pour l'instant, on livre uniquement en France métropolitaine."},
+    {id:'attente', k:['pourquoi attendre','attendre','attente','precommande','pre-commande','stock','pourquoi'], a:"On ne fabrique que ce qui est commandé : zéro stock, zéro surplus. L'attente, c'est le prix de ça. Et tu peux annuler jusqu'à la fermeture du drop."},
+    {id:'suivi', k:['suivi','suivre','ma commande','etape','colis'], a:"Tu reçois un e-mail à chaque étape : fermeture du drop, fabrication, puis expédition."},
+    {id:'annul', k:['annul','changer d\'avis','desist'], a:"Tu peux annuler ta précommande jusqu'à la fermeture du drop."},
+    {id:'taille', k:['taille','tour de tete','mesur','petite','grande','serre','large','s m l'], a:"Trois vraies tailles :\n• S : 54-55 cm\n• M : 56-57 cm\n• L : 58-59 cm\nMesure ton tour de tête 1 cm au-dessus des sourcils. Tu peux aussi m'écrire ta mesure (ex. « 57 cm »)."},
+    {id:'retour', k:['retour','echange','rembours','me va pas','va pas','renvoyer','renvoi'], a:"Échange de taille et retour gratuits sous 30 jours, si la casquette n'a pas été portée, en point relais."},
+    {id:'garantie', k:['garantie','garanti','abime','casse','defaut','deform','usure'], a:"La forme de la casquette est garantie 2 ans."},
+    {id:'matiere', k:['matiere','en quoi','fait en','fait de','coton','tissu','bio','serge','composition','laiton','boucle','pans'], a:"Sergé de coton bio, 6 pans, rien sur le devant. Le dessous de visière est vert sapin, brodé « Low Key », et la boucle en forme de nœud est en laiton massif."},
+    {id:'fab', k:['fabrique','fabrication','portugal','origine','made','atelier','produit ou','ou est'], a:"Elle est fabriquée au Portugal, dans un atelier partenaire, après la fermeture du drop."},
+    {id:'couleur', k:['couleur','coloris','noir','blanc','beige','rouge','autre version','vert','marine','bleu'], a:"Le Drop 01 existe en une seule version : marine, avec le dessous de visière vert sapin. Les coloris des prochains drops seront annoncés à leur ouverture."},
+    {id:'numero', k:['numero','numerot','serie','limite','reedit','unique','exclusi'], a:"Chaque casquette du Drop 01 porte son propre numéro, brodé à l'intérieur. La série ne sera jamais rééditée à l'identique."},
+    {id:'logo', k:['logo','devant','brode','broderie','visiere','discret','marque'], a:"Rien sur le devant. « Low Key » est brodé sous la visière (on le voit quand tu lèves la tête), et le seul logo est la boucle nœud en laiton, à l'arrière."},
+    {id:'qte', k:['plusieurs','quantite','deux','2 casquettes','cadeau','offrir'], a:"Tu peux précommander jusqu'à 5 casquettes en une fois, dans la fenêtre de commande."},
+    {id:'drop', k:['prochain','next','newsletter','prevenu','alerte','nouveau drop','drop 02'], a:"Inscris ton e-mail en bas de page : tu seras prévenu du prochain drop 24 h avant les autres."},
+    {id:'paye', k:['payer','paiement','carte','paypal','cb','commander','acheter','achat'], a:"Clique sur « Précommander », choisis ta taille et ta livraison, puis confirme. Note : ce site est une démonstration (projet étudiant), aucune commande ni aucun paiement n'est enregistré."},
+    {id:'contact', k:['contact','humain','conseiller','joindre','telephone','mail','email','e-mail','parler','service client','sav'], a: () => CONTACT ? "Tu peux écrire à l'équipe : " + CONTACT + "." : "Je réponds aux questions les plus fréquentes. Pour le reste, il n'y a pas encore d'adresse de contact sur ce site de démonstration."},
+    {id:'hello', k:['bonjour','salut','hello','coucou','bonsoir','yo','hey'], a:"Salut ! Pose-moi ta question : prix, taille, livraison, retours…"},
+    {id:'merci', k:['merci','super','parfait','top','genial','ok cool'], a:"Avec plaisir. Autre chose ?"}
+  ];
+  const CHIPS = [['Prix et livraison','prix'],['Quelle taille ?','taille'],['Délais','delai'],['Retours','retour'],['Livrez-vous à l\'étranger ?','zone']];
+
+  const $m = document.getElementById('lkc-m'), $q = document.getElementById('lkc-q'), $i = document.getElementById('lkc-i');
+  const $box = document.getElementById('lkc'), $btn = document.getElementById('lkc-btn');
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’]/g,"'");
+  const text = qa => typeof qa.a === 'function' ? qa.a() : qa.a;
+
+  function say(t, who){
+    const p = document.createElement('p'); p.className = who; p.textContent = t;
+    $m.appendChild(p); $m.scrollTop = $m.scrollHeight; return p;
+  }
+  function botSay(t){
+    const p = say('•••', 'bot dots');
+    setTimeout(() => { p.className = 'bot'; p.textContent = t; $m.scrollTop = $m.scrollHeight; }, 450);
+  }
+  function chips(list){
+    $q.innerHTML = '';
+    list.forEach(([label, id]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+      b.onclick = () => { say(label, 'me'); botSay(text(QA.find(x => x.id === id))); }; $q.appendChild(b); });
+  }
+
+  /* tour de tête écrit en cm → taille */
+  function sizeFor(s){
+    const m = s.match(/(\d{2}(?:[.,]\d)?)\s*(cm|centi)?/); if (!m) return null;
+    const v = parseFloat(m[1].replace(',','.'));
+    if (!(m[2] || /taille|tete|tour|mesure/.test(s)) || v < 45 || v > 70) return null;
+    if (v >= 54 && v < 56) return 'Pour ' + v + ' cm, prends la taille S (54-55 cm).';
+    if (v >= 56 && v < 58) return 'Pour ' + v + ' cm, prends la taille M (56-57 cm).';
+    if (v >= 58 && v < 60) return 'Pour ' + v + ' cm, prends la taille L (58-59 cm).';
+    return 'Pour ' + v + ' cm, il n\'y a malheureusement pas de taille dans ce drop (S à L, de 54 à 59 cm).';
+  }
+
+  function answer(raw){
+    const s = norm(raw);
+    const sz = sizeFor(s); if (sz) return sz;
+    let best = null, score = 0;
+    QA.forEach(qa => {
+      let n = 0;
+      qa.k.forEach(k => { const kk = norm(k); if (kk.length <= 3 ? new RegExp('(^|[^a-z])' + kk.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '([^a-z]|$)').test(s) : s.includes(kk)) n += kk.includes(' ') ? 2 : 1; });
+      if (n > score){ score = n; best = qa; }
+    });
+    if (best) return text(best);
+    return "Je n'ai pas la réponse à ça. Je peux t'aider sur le prix, les tailles, la livraison, les délais, les retours ou la casquette elle-même." + (CONTACT ? "\nSinon, écris à " + CONTACT + "." : '');
+  }
+
+  let started = false;
+  function open(){
+    $box.classList.add('on'); $btn.classList.add('hide');
+    if (!started){ started = true; botSay("Salut ! Je réponds aux questions les plus fréquentes sur la casquette Drop 01. Choisis un sujet ou écris ta question."); chips(CHIPS); }
+    setTimeout(() => $i.focus(), 250);
+  }
+  function close(){ $box.classList.remove('on'); $btn.classList.remove('hide'); }
+  $btn.onclick = open;
+  document.getElementById('lkc-x').onclick = close;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $box.classList.contains('on')) close(); });
+  document.getElementById('lkc-f').onsubmit = e => {
+    e.preventDefault(); const v = $i.value.trim(); if (!v) return;
+    say(v, 'me'); $i.value = ''; botSay(answer(v));
+  };
+  window.lkcAnswer = answer; /* pour tester */
+})();
+</script>
+
 </body>
 </html>
